@@ -1,7 +1,6 @@
-# Guidelines :bookmark:
+1. **Avoid overblocking.** Favor the [law of diminishing returns](https://en.wikipedia.org/wiki/Diminishing_returns): use reputable, well-maintained [blocklists](https://github.com/yokoffing/NextDNS-Config#blocklists-1), avoid stacking overlapping filters, and allow most [top-level domains (TLDs)](https://github.com/yokoffing/NextDNS-Config#block-top-level-domains-tlds-1-2-3-4-5-) unless you have a specific reason to block them.
 
-1. Prevent overblocking by utilizing the [law of diminishing returns]() (e.g., using [sane](https://www.privacyguides.org/en/basics/threat-modeling/), quality [blocklists](https://github.com/yokoffing/NextDNS-Config#blocklists-1); allowing most [TLDs](https://github.com/yokoffing/NextDNS-Config#block-top-level-domains-tlds-1-2-3-4-5-); etc.).
-2. Pass the [grandma test](https://www.urbandictionary.com/define.php?term=Grandma%20Test) with few exceptions. These deviations are documented throughout the guide.
+2. **Prioritize everyday usability.** Keep the configuration practical for non-technical users, with as few exceptions or manual interventions as possible. Any necessary trade-offs are explained throughout this guide.
 
 ---
 
@@ -291,7 +290,7 @@ Prevents CNAME-chasing resolvers from making unnecessary queries and adding inte
 
 Automatically bypasses age-verification checks used by supported websites. This is not a general privacy or security feature.
 
-Only enable it if you are legally eligible to access the relevant content and understand the legal requirements that apply in your jurisdiction.
+**Note:** Only enable it if you are legally eligible to access the relevant content and understand the legal requirements that apply in your jurisdiction.
 
 ![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Bypass Age Verification
 
@@ -309,9 +308,21 @@ Click [here](https://nextdns.io/signup) to get started.
 
 ## Why am I still seeing ads?
 
-Not all ads can be blocked at the DNS level.<sup>[1](https://www.reddit.com/r/nextdns/comments/14nsfhv/comment/jq982bi/?context=3) [2](https://www.reddit.com/r/nextdns/comments/13urdda/ads_on_manga_sites/)</sup> You will need an [ad blocker](https://github.com/yokoffing/NextDNS-Config#i-need-a-browser-with-ad-blocking-which-one-should-i-choose) to block what's leftover.
+NextDNS blocks advertising domains at the DNS level, but it cannot remove every advertisement. Some ads are served from the same domains as legitimate content, making them difficult to block without affecting the service itself.
 
-This is because not all ads come from third-party domains; some ads come directly from the site you're visiting, like [YouTube](https://discourse.pi-hole.net/t/how-do-i-block-ads-on-youtube/253/2). DNS blockers stop the resolution of a domain, and content blockers filter page content. Click [here](https://github.com/yokoffing/NextDNS-Config/tree/main#i-need-a-browser-with-ad-blocking-which-one-should-i-choose) to easily install a lightweight ad blocker.
+For more comprehensive filtering, combine NextDNS with a browser content blocker such as uBlock Origin.
+
+## Does NextDNS protect my device when I'm away from home?
+
+It depends on how NextDNS is configured.
+
+A router-level configuration generally protects devices only when they use that router's DNS settings. To use NextDNS on other networks, configure it directly on your device using the NextDNS app or a supported DNS configuration.
+
+## How can I check whether NextDNS is working?
+
+Visit [test.nextdns.io](https://test.nextdns.io/) from the device you want to check. The test reports whether NextDNS is being used, the connection protocol, and the active configuration profile.
+
+You can also check the **Logs** tab in your NextDNS dashboard to see whether DNS queries are being recorded.
 
 ## I need a browser with ad blocking. Which one should I choose?
 
@@ -348,44 +359,66 @@ The following browsers are selected for their privacy features, content-blocking
 - Cromite is a Chromium fork with built-in content blocking and privacy enhancements. Its anti-fingerprinting protections are not comprehensive.
 - Vanadium is designed specifically for GrapheneOS and is not a general-purpose Android browser.
 
-At the end of the day, combining [NextDNS](https://nextdns.io/?from=xujj63g5) with a browser-level content blocker provides complementary protection. DNS filtering blocks requests to unwanted domains, while browser content blockers can also filter elements and resources within webpages.
+At the end of the day, combining [NextDNS](https://nextdns.io/) with a browser-level content blocker provides complementary protection. DNS filtering blocks requests to unwanted domains, while browser content blockers can also filter elements and resources within webpages.
 
 ## Should I pay for NextDNS?
 
-For the rich features it provides, [NextDNS](https://nextdns.io/?from=xujj63g5) is very affordable at $19.90/year for unlimited devices. NextDNS pays for itself if it saves my family from a malicious incident.
+NextDNS offers free and paid plans. Paid plans provide additional usage capacity. See the [NextDNS](https://nextdns.io/) website for current pricing and plan details.
 
-## Does the amount of features enabled affect the speed of NextDNS?<sup>[1](https://github.com/yokoffing/NextDNS-Config/issues/12#issue-1465457977) [2](https://www.reddit.com/r/nextdns/comments/135utai/comment/jilbus8/?=&context=3)</sup>
+## Does enabling more NextDNS features affect DNS speed?
 
-The number of settings you toggle on will not affect your DNS latency.
+Generally, no. Enabling additional security, privacy, or parental control settings does not significantly increase DNS query latency. Actual response times depend more on factors such as your network connection, resolver location, and DNS caching.
 
-## Do I need to set DoH at browser-level if I already use NextDNS at system-level?
+## Do I need to configure DNS-over-HTTPS (DoH) in my browser if NextDNS is already configured at the system level?
 
-Unless you use a separate profile for the browser, it is [not neccessary](https://www.reddit.com/r/nextdns/comments/yfjvqy/is_it_redundant_to_set_at_doh_at_browserlevel_if/iu3vjzt/?context=3). However, I recommend [setting it in your web browser](https://itechtics.com/dns-over-https/#how-to-enable-or-disable-dns-over-https-in-your-browsers) anyway.
+Usually, no. Browsers normally use the system's DNS configuration unless their own Secure DNS or DoH setting overrides it.
+
+If you enable browser-level DoH, configure it to use your NextDNS profile. Otherwise, the browser may use a different DNS provider and bypass your NextDNS filtering.
+
+Browser-level configuration is useful when you want a separate NextDNS profile for that browser or need to ensure that it uses NextDNS independently of the system configuration.
 
 ## I have a router profile and a device profile. Which one does my device use?
 
-The device will use the profile set by the [NextDNS](https://nextdns.io/?from=xujj63g5) app or the installed [root CA](https://help.nextdns.io/t/g9hmv0a/how-to-install-and-trust-nextdns-root-ca). However, if the device has not been configured to use a separate profile, then it will use the wifi/router configuration.<sup>[1](https://www.reddit.com/r/nextdns/comments/yf4hnv/question_about_home_router_and_app_running_in/)</sup>
+It depends on how DNS is configured on the device:
+
+- **Device-level NextDNS configuration:** If the NextDNS app or a device-level DNS configuration is active, the device uses the profile specified there.
+- **Router-level configuration:** If the device has no separate DNS configuration and uses the router's DNS settings, it uses the profile configured on the router.
+- **Browser-level DoH:** A browser configured with its own DNS provider may use that provider instead of either configuration.
+
+The NextDNS Root CA does not select or assign a profile. It is used for features such as displaying block pages for HTTPS websites.
+
+You can check which profile and protocol your device is using at [test.nextdns.io](https://test.nextdns.io/).
 
 ## What is the difference between security, privacy, and anonymity?
 
-See [article](https://thenewoil.org/en/guides/prologue/secprivanon/) | [video](https://www.youtube.com/watch?v=Wpkh-hfULgE)
+These concepts are related, but they describe different things:
 
-## Does NextDNS hide activity from my Internet Service Provider (ISP)?
+- **Security** protects systems, devices, and data against unauthorized access, attacks, and other threats.
+- **Privacy** concerns how information about you is collected, used, stored, and shared.
+- **Anonymity** makes it difficult to associate an activity or piece of information with your identity.
 
-Encrypted DNS queries boost privacy and security. This encryption stops your ISP from seeing what websites you search for and visit.
+See this [article](https://thenewoil.org/en/guides/prologue/secprivanon/) or [video](https://www.youtube.com/watch?v=Wpkh-hfULgE) for a more detailed explanation.
 
-However, encrypted DNS does not hide website IP addresses from your ISP. While your ISP cannot see the specific domain you want to access, they can see that you contact DNS servers like Cloudflare or AWS. If you repeatedly send data to a certain IP address, your ISP can guess you are visiting a website at that address.
+## Does NextDNS hide my browsing activity from my Internet Service Provider (ISP)?
+
+NextDNS can encrypt DNS queries between your device and the resolver. This prevents your ISP and other parties on that connection from directly reading the DNS queries.
+
+However, encrypted DNS does not hide all browsing activity. Your ISP can still see the IP addresses your device connects to, along with connection timing and traffic metadata. Depending on the destination and the protections in use, this information may allow your ISP to infer which websites or services you access.
+
+Your DNS resolver, in this case NextDNS, can still process the domain names in your DNS queries. Encrypted DNS protects the connection to the resolver; it does not make DNS queries anonymous or conceal all network activity.
 
 ## Do I need a VPN?
 
-IVPN [argues](https://www.ivpn.net/blog/why-you-dont-need-a-vpn/) you only need a VPN for three reasons. Mainly, in order to:
+A VPN is useful in certain situations, but it is not essential for everyone. Whether you need one depends on your [threat model](https://thenewoil.org/en/guides/prologue/threat-model/).
 
-1. Hide your real IP address from websites and peer-to-peer networks, which prevents ISPs and mobile carriers from tracking your online activity.
+Common reasons to use a VPN include:
 
-2. Guard against [man in the middle](https://en.wikipedia.org/wiki/Man-in-the-middle_attack) and other [common attacks](<https://en.wikipedia.org/wiki/Evil_twin_(wireless_networks)>) on public Wi-Fi networks in places like airports, hotels, cafes, and libraries.
+1. **Masking your IP address:** Websites and peer-to-peer networks see the VPN server's IP address instead of your public IP address. This can reduce the exposure of your IP address to those services, but it does not make you anonymous.
+2. **Protecting traffic on untrusted networks:** A VPN encrypts traffic between your device and the VPN server, reducing what the local network operator can observe. It does not replace HTTPS or protect against every threat on public Wi-Fi.
+3. **Bypassing network restrictions:** A VPN can help access services blocked by a network, ISP, or government, and may allow access to content restricted by location.
 
-3. Bypass censorship or geographic restrictions, allowing you to access blocked websites and content.
+A VPN does not prevent tracking through cookies, browser fingerprinting, or account activity. It also shifts some trust from your ISP or network operator to your VPN provider.
 
-Ultimately, you don't need a VPN unless your [threat model](https://thenewoil.org/en/guides/prologue/threat-model/) demands it. Here are VPN suggestions from [Techlore](https://www.techlore.tech/vpn.html) and [Tom Spark Reviews](https://www.vpntierlist.com/vpn-tier-list-2024) if it does.
+Ultimately, choose a VPN only if it addresses a specific need in your threat model. For further guidance, consult [Privacy Guides' VPN recommendations](https://www.privacyguides.org/en/vpn/).
 
 ---
