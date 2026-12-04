@@ -246,7 +246,7 @@ This can interfere with legitimate VPN, privacy and networking tools. Leave it d
 
 ## Logs
 
-ogging enables NextDNS to record DNS queries and other network activity, making th
+Logging enables NextDNS to record DNS queries and other network activity, making th
 
 **Privacy Note:** For a privacy-focused setup, consider disabling logs or collecting only the information you genuinely need, with the shortest practical retention period.
 
