@@ -137,34 +137,51 @@ Privacy settings reduce advertising and tracking at the DNS level. The right bal
 
 Blocklists contain domains associated with advertising, tracking, and other unwanted activity. Using several overlapping lists can increase false positives without providing much additional protection.
 
-The profile shown in the reference screenshots uses:
+## Recommended Blocklists
 
-| Blocklist                                                           | Purpose                                                                                                                                    |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| [HaGeZi - Multi ULTIMATE](https://github.com/hagezi/dns-blocklists) | A highly comprehensive list for ads, trackers, telemetry and other unwanted domains. It prioritizes stronger filtering over compatibility. |
-| [OISD](https://oisd.nl/)                                            | An additional consolidated list intended to block ads and trackers while preserving everyday usability.                                    |
+Choose a filtering profile based on your preferred balance between blocking coverage and compatibility.
 
-**Compatibility note:** HaGeZi Multi ULTIMATE is an aggressive choice. It can interfere with websites, apps, device features and services that rely on domains included in the list. Start with a less aggressive list if you prefer a set-and-forget configuration. Review the maintainers' current documentation before combining lists; overlap does not automatically improve protection.
+| Mode                  | Recommended blocklist                                                                       | Purpose                                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🔴 **Aggressive**     | [HaGeZi Multi Ultimate](https://github.com/hagezi/dns-blocklists)                           | Maximum filtering of ads, trackers, telemetry, malware, and other unwanted domains. May cause compatibility issues with some websites and applications. |
+| 🟡 **Balanced**       | [HaGeZi Multi Pro](https://github.com/hagezi/dns-blocklists)                                | Comprehensive protection with a moderate approach to blocking, balancing privacy and everyday usability.                                                |
+| 🟢 **Set and Forget** | [HaGeZi Multi Normal](https://github.com/hagezi/dns-blocklists) or [OISD](https://oisd.nl/) | General-purpose filtering for everyday use, with fewer compatibility issues and minimal maintenance.                                                    |
+
+**Note:** Choose only one HaGeZi Multi tier. Combining multiple tiers is unnecessary.
+
+### 🛡️ Additional Tracking Protection
+
+For users who want more aggressive tracking protection, the following list can be added separately:
+
+| Blocklist                                                                   | Purpose                                                                                                                               |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| [ShadowWhisperer – Tracking](https://github.com/ShadowWhisperer/BlockLists) | Aggressively filters tracking-related domains, including analytics, diagnostics, location tracking, metrics, and IP-related services. |
+
+**Note:** Additional tracking filters may overlap with your primary blocklist and can cause false positives or interfere with some services. Test compatibility before using them permanently. |
 
 For alternatives and current list variants, consult [HaGeZi's documentation](https://github.com/hagezi/dns-blocklists/wiki/FAQ#whatshouldiuse).
 
 ## Native Tracking
 
-Native Tracking targets telemetry and tracking domains used by operating systems, devices and connected services.
+Blocks telemetry and tracking domains associated with operating systems, devices, and connected services.
 
-The screenshot shows no native-tracking categories configured. Add only the device manufacturers or platforms present on your network, and review the resulting blocks for unexpected effects.
+**Note:** Much of this traffic may already be covered by the recommended blocklists.
 
 ## Block Rotating Ad Domains
 
-Detects advertising infrastructure that changes domains frequently. This can help block ad domains before they are incorporated into regularly maintained blocklists.
+Detects advertising domains that frequently change to evade conventional blocklists. This can help block newly rotated advertising domains before they are added to regularly maintained lists.
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Block Rotating Ad Domains
+**Note:** This feature may produce false positives and inadvertently block legitimate services.
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block Rotating Ad Domains
 
 ## Block Disguised Third-Party Trackers
 
-Detects third-party tracking services that disguise themselves as first-party domains, a technique sometimes used to work around browser tracking protections.
+Detects third-party tracking services that disguise their domains as first-party domains to circumvent browser tracking protections.
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Block Disguised Third-Party Trackers
+**Note:** This feature may overlap with protections provided by recommended blocklists. Consider enabling it if you use something other than the recommended blocklists.
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block Disguised Third-Party Trackers
 
 ## Allow Tracking Links
 
