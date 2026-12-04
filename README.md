@@ -12,7 +12,7 @@ Sign up for NextDNS [here](https://my.nextdns.io/signup).
 
 # Security :shield:
 
-Security settings help protect devices and networks from malicious domains, phishing, malware delivery, and other threats.
+NextDNS Security features block domains associated with malware, phishing, and other online threats, helping protect devices from malicious destinations.
 
 ## Threat Intelligence Feeds
 
