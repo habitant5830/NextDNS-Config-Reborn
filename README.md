@@ -176,28 +176,33 @@ Disabling this option offers stricter link-tracking protection, but some email o
 
 # Parental Control :family_man_woman_boy:
 
-Parental Control can restrict access to selected websites, apps, games and content categories. These controls are optional and should reflect the needs of the people using the network.
+NextDNS Parental Control provides filtering options for websites, applications, games, and other types of online content.
 
 ## Websites, Apps & Games
 
-Use this section to restrict a specific website, application or game. Add entries only when you have a clear reason to block that service.
+Block specific websites, applications, or games by adding them to this section.
 
 ## Categories
 
-The profile shown in the reference screenshot has the following categories enabled:
+NextDNS offers predefined categories for blocking different types of content and services:
 
-- **Gambling:** Blocks gambling-related websites and apps.
-- **Dating:** Blocks dating websites and apps.
+- **Porn:** Blocks adult and pornographic content, including escort websites and pornography platforms.
+- **Gambling:** Blocks gambling websites and services.
+- **Dating:** Blocks dating websites and applications.
+- **Piracy:** Blocks P2P websites and protocols, copyright-infringing streaming services, and other sources commonly used to distribute copyrighted content.
+- **Online Gaming:** Blocks online gaming websites, applications, and networks, including Xbox and PlayStation Network.
+- **Social Media:** Blocks social media websites and applications, such as Facebook, Instagram, TikTok, and Reddit.
+- **Mixed-Content Platforms:** Blocks platforms that may host pornographic content, including X, Reddit, and Discord.
+- **Remote Access Tools:** Blocks remote access applications such as AnyDesk and TeamViewer, which can also be misused in technical support scams.
+- **Video Streaming:** Blocks video streaming services, including YouTube and Netflix, as well as other streaming platforms and video-based social networks.
+- **Messaging:** Blocks messaging applications such as WhatsApp, Signal, and Discord.
+- **AI Assistants:** Blocks AI assistant services such as ChatGPT, Claude, Gemini, and Muse.
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Gambling
-
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Dating
-
-Choose categories according to your household's requirements. These are not universal recommendations for every user.
+**Note:** Category filters are not guaranteed to block all relevant content. They are designed to cover common use cases, but some content may still get through. Choose categories according to your needs, keeping in mind that blocking a category may also restrict services you use.
 
 ## Recreation Time
 
-Allows selected websites, apps, games or categories to become accessible during scheduled periods. Configure this only when time-based access is needed.
+Allows selected websites, applications, games, or categories to be accessed during scheduled periods. This feature is optional and can be configured according to individual preferences.
 
 ## SafeSearch
 
@@ -223,20 +228,16 @@ This can interfere with legitimate VPN, privacy and networking tools. Leave it d
 
 # Settings :gear:
 
-The Settings tab contains profile-level logging, privacy, performance and compatibility options. The profile name and administrative actions are intentionally omitted because they are specific to an individual account.
-
 ## Logs
 
-The reference profile has logging enabled, with both client IP addresses and queried domains recorded. Its retention period is set to two years, and the storage location is Switzerland.
+ogging enables NextDNS to record DNS queries and other network activity, making th
 
-Logging makes the Logs and Analytics tabs more useful, but it also means retaining sensitive information about network activity. NextDNS allows users to choose what is logged, how long it is retained and where it is stored.
-
-**Privacy consideration:** Do not treat the screenshot's two-year retention or client-IP logging as a default recommendation. For a privacy-focused setup, consider disabling logs or collecting only the information you genuinely need, with the shortest practical retention period.
+**Privacy Note:** For a privacy-focused setup, consider disabling logs or collecting only the information you genuinely need, with the shortest practical retention period.
 
 - Enable Logs: **Enabled** in the reference profile
-- Log client IP addresses: **Enabled**
+- Log client IP addresses: **Disabled**
 - Log domains: **Enabled**
-- Retention: **2 years**
+- Retention: **6 hours or 1 day**
 - Storage location: **Switzerland**
 
 See the [NextDNS Privacy Policy](https://nextdns.io/privacy) for details about logging and data retention.
@@ -287,7 +288,7 @@ Allows DNS resolution for decentralized web domains and gateways, such as ENS an
 
 ## How do I signup for NextDNS?
 
-Click [here](https://nextdns.io/?from=xujj63g5) to get started.
+Click [here](https://nextdns.io/signup) to get started.
 
 ## Why am I still seeing ads?
 
