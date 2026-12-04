@@ -196,9 +196,27 @@ For alternatives and current list variants, consult [HaGeZi's documentation](htt
 
 ## Native Tracking
 
-Blocks telemetry and tracking domains associated with operating systems, devices, and connected services.
+NextDNS provides native tracking lists for blocking telemetry and tracking domains associated with operating systems, devices, and connected services.
 
-**Note:** Much of this traffic may already be covered by the recommended blocklists.
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) **Apple** — iOS, macOS, tvOS
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) **Windows** — All versions
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) **Samsung** — Phones, tablets, and smart TVs
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) **Xiaomi** — Phones, tablets, smart TVs, and routers
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) **Alexa** — Alexa-enabled devices
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) **Huawei** — Phones and tablets
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) **Roku** — All Roku devices
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) **LG** — Smart TVs
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) **Sonos** — Speakers
+
+**Note:** Much of this traffic may already be covered by the recommended blocklists. Enabling these lists may therefore result in overlapping protection.
 
 ## Block Rotating Ad Domains
 
