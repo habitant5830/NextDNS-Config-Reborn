@@ -1,426 +1,320 @@
 # Guidelines :bookmark:
-1) Prevent overblocking by utilizing the [law of diminishing returns]() (e.g., using [sane](https://www.privacyguides.org/en/basics/threat-modeling/), quality [blocklists](https://github.com/yokoffing/NextDNS-Config#blocklists-1); allowing most [TLDs](https://github.com/yokoffing/NextDNS-Config#block-top-level-domains-tlds-1-2-3-4-5-); etc.).
-2) Pass the [grandma test](https://www.urbandictionary.com/define.php?term=Grandma%20Test) with few exceptions. These deviations are documented throughout the guide.
 
-***
+1. Prevent overblocking by utilizing the [law of diminishing returns]() (e.g., using [sane](https://www.privacyguides.org/en/basics/threat-modeling/), quality [blocklists](https://github.com/yokoffing/NextDNS-Config#blocklists-1); allowing most [TLDs](https://github.com/yokoffing/NextDNS-Config#block-top-level-domains-tlds-1-2-3-4-5-); etc.).
+2. Pass the [grandma test](https://www.urbandictionary.com/define.php?term=Grandma%20Test) with few exceptions. These deviations are documented throughout the guide.
+
+---
 
 ## Create your account
 
-Sign up for NextDNS [here](https://nextdns.io/?from=xujj63g5) and support this page!
+Sign up for NextDNS [here](https://my.nextdns.io/signup).
 
-***
+---
 
-# Security :police_officer:
+# Security :shield:
 
-Security settings protect your data from harm, theft, and unauthorized use.<sup>*^[why does this matter?](https://thenewoil.org/en/guides/prologue/why)*</sup>
+Security settings help protect devices and networks from malicious domains, phishing, malware delivery, and other threats. The recommendations below reflect the settings and toggle states shown in the NextDNS Security dashboard screenshot captured on December 5, 2026. They are a reference configuration, not a guarantee that every setting is suitable for every network.
 
-## Threat Intelligence Feeds <sup><sup>[1](https://github.com/nextdns/metadata/blob/6f9b6cd0670e7e31ad2ca716742088c2fc0616c2/security/threat-intelligence-feeds.json)</sup></sup>
-> [!CAUTION]
-> Leave this feature enabled if you use something other than the [recommended blocklists](https://github.com/yokoffing/NextDNS-Config#privacy-lock) (see https://github.com/yokoffing/NextDNS-Config/issues/74 and https://github.com/yokoffing/NextDNS-Config/issues/86).
+## Threat Intelligence Feeds
+
+NextDNS combines threat-intelligence sources to block domains associated with malware, phishing, and command-and-control infrastructure. The dashboard describes these feeds as being updated in real time.
 
 ![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Use Threat Intelligence Feeds
 
-## AI-Driven Threat Detection <sup><sup>[1](https://x.com/NextDNS/status/1440291577713233925)</sup></sup>
+## AI-Driven Threat Detection
 
-NextDNS labels this feature as [beta](https://www.vocabulary.com/dictionary/beta), although most users report it works well.
+NextDNS uses a proprietary AI engine to analyze DNS activity and identify suspicious domains. Its detection signals include typosquatting, combosquatting, IDN homographs, DGA domains, brand impersonation, credential harvesting, malware delivery, and decoy websites.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Enable AI-Driven Threat Detection
+Protections for typosquatting, combosquatting, IDN homographs, and related deceptive-domain techniques are now incorporated into this feature rather than exposed as separate toggles.
 
-## Google Safe Browsing <sup><sup> [1](https://safebrowsing.google.com/safebrowsing/report_general/) [2](https://blog.cryptographyengineering.com/2019/10/13/dear-apple-safe-browsing-might-not-be-that-safe/) [3](https://the8-bit.com/apple-proxies-google-safe-browsing-privacy/) [4](https://github.com/brave/brave-browser/wiki/Deviations-from-Chromium-(features-we-disable-or-remove)#services-we-proxy-through-brave-servers) </sup></sup>
-> [!CAUTION]
-> Google Safe Browsing wasn't designed as a DNS-level blocker and may flag legitimate [CNAME domains](https://en.wikipedia.org/wiki/CNAME_record) as scams. NextDNS can also take months to remove a [false positive](https://csrc.nist.gov/glossary/term/false_positive).
+![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Enable AI-Driven Threat Detection
+
+## Google Safe Browsing
+
+NextDNS can use Google Safe Browsing to block malicious and phishing domains. The dashboard describes it as checking URLs against Google's Safe Browsing technology.
 
 ![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Enable Google Safe Browsing
 
-## Cryptojacking Protection <sup><sup>[1](https://github.com/nextdns/metadata/blob/6f9b6cd0670e7e31ad2ca716742088c2fc0616c2/security/cryptojacking.json)</sup></sup>
-> [!CAUTION]
-> Leave this feature enabled if you use something other than the [recommended blocklists](https://github.com/yokoffing/NextDNS-Config#privacy-lock) (see https://github.com/yokoffing/NextDNS-Config/issues/31).
+## Newly Registered Domains
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Enable Cryptojacking Protection
+Blocks domains registered less than 30 days ago. Newly registered domains are sometimes used in malicious campaigns, but legitimate new websites can also be affected.
 
-## DNS Rebinding Protection <sup><sup>[1](https://help.nextdns.io/t/35hmval/what-is-dns-rebinding-protection) [2](https://www.reddit.com/r/nextdns/comments/t0ne8r/does_dns_rebinding_protection_block_remote_access/?context=3)</sup></sup>
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg)  Enable DNS Rebinding Protection
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block Newly Registered Domains
 
-## IDN Homograph Attacks Protection <sup><sup>[1](https://web.archive.org/web/20230325073817/https://blog.riotsecurityteam.com/idn-homograph-attacksprevention) [2](https://akamai.com/blog/security/watch-your-step-the-prevalence-of-idn-homograph-attacks)</sup></sup>
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Enable Homograph Attacks Protection
+## Newly Active Domains :new:
 
-## Typosquatting Protection <sup><sup>[1](https://github.com/nextdns/metadata/blob/6f9b6cd0670e7e31ad2ca716742088c2fc0616c2/security/typosquatting/protected-domains)</sup></sup>
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Enable Typosquatting Protection
-## Domain Generation Algorithms (DGAs) Protection
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Enable DGA Protection
-## Block Newly Registered Domains (NRDs) <sup><sup>[1](https://boldgrid.com/instagram-influencer-accounts-are-being-hacked-phishing-attacks) </sup></sup>
-> [!WARNING]
-> Blocking NRDs may cause [false positives](https://csrc.nist.gov/glossary/term/false_positive) [occasionally](https://www.reddit.com/r/InternetIsBeautiful/comments/w2wdro/comment/iguvg8y/?context=3). Be selective when adding NRDs to your allowlist; and, if you do, **NEVER** give [sensitive information](https://egnyte.com/guides/governance/sensitive-information) to a NRD. *If you plan to [set-and-forget](https://glosbe.com/en/en/set-and-forget) your configuration, disable this setting.*
+Blocks domains that have only recently started being accessed or have historically had little activity. This can help catch newly activated malicious infrastructure before it develops an established reputation.
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Block Newly Registered Domains (NRDs)
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block Newly Active Domains
 
-## Block Dynamic DNS Hostnames <sup><sup>[1](https://github.com/nextdns/ddns-domains/blob/main/suffixes) [2](https://x.com/NextDNS/status/1541740963760144386) </sup></sup>
-> [!TIP]
-> Dynamic DNS (DDNS) services can still access their own website and update API when you use this setting.
+## Algorithmically Generated Domains :new:
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Enable Block Dynamic DNS Hostnames
+Blocks domains with patterns commonly associated with domain-generation algorithms (DGAs), such as random-looking character strings, word combinations, or numbered sequences. Malware may use these domains to rotate its infrastructure and evade detection.
 
-## Block Parked Domains <sup><sup>[1](https://github.com/nextdns/metadata/blob/6f9b6cd0670e7e31ad2ca716742088c2fc0616c2/security/parked-domains-cname)</sup></sup>
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block Algorithmically Generated Domains
+
+## Free Hosting Domains :new:
+
+Blocks domains hosted on free web-hosting services. These platforms can be abused to distribute phishing pages and malware, although they also host legitimate websites.
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block Free Hosting Domains
+
+## Dynamic DNS Hostnames
+
+Blocks hostnames provided by dynamic DNS services. These services allow a hostname to follow a changing IP address and can be abused by attackers, but they also have legitimate uses.
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block Dynamic DNS Hostnames
+
+## Tunneling Endpoints
+
+Blocks endpoints associated with tunneling services, including tools that can route traffic through infrastructure such as ngrok or Cloudflare Tunnel. These services can be abused to conceal malicious infrastructure, but may also be part of legitimate development, hosting, or remote-access workflows.
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block Tunneling Endpoints
+
+## Untrusted Certificates :new:
+
+Blocks domains that serve TLS certificates issued by untrusted or unknown certificate authorities, including self-signed certificates. This can help disrupt malware command-and-control infrastructure, but some legitimate private services use certificates that are not publicly trusted.
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block Untrusted Certificates
+
+## Residential Hosting (Early Access)
+
+Blocks domains hosted on residential IP addresses rather than commercial data centers. Legitimate services can use residential hosting, while attackers may abuse compromised home devices and residential proxies.
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block Residential Hosting
+
+## DNS Payload Delivery :new:
+
+Limits DNS response payloads to help disrupt attempts to deliver hidden commands or malicious payloads through DNS responses.
+
+**Compatibility note:** NextDNS has confirmed that enabling this protection can strip the `ech` parameter from HTTPS records. This can prevent browsers from using Encrypted Client Hello (ECH). Consider this trade-off before enabling it, especially if ECH is important to your setup. See the [NextDNS discussion](https://help.nextdns.io/t/y4yjcxg/beta-feature-dns-payload-delivery-breaks-encrypted-client-hello-ech-by-strippingtruncating-https-records).
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Disrupt DNS Payload Delivery
+
+## Data Drop Services (Early Access)
+
+Blocks access to services commonly used to share text, files, or JSON/configuration data, as well as to collect incoming data. These services have legitimate uses, so enabling this setting may interfere with ordinary websites and applications.
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block Data Drop Services
+
+## Local Network Addresses
+
+Blocks DNS responses that point to local network addresses. This helps protect against DNS rebinding attacks, in which a domain is made to resolve to an address on a user's private network.
+
+![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Block Local Network Addresses
+
+## Cryptocurrency Mining
+
+Blocks domains associated with cryptocurrency-mining activity, helping prevent websites or scripts from using a device's resources to mine cryptocurrency without the user's consent.
+
+![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Block Cryptocurrency Mining
+
+## Decentralized Web Gateways :new:
+
+Blocks public gateways that provide access to decentralized web networks, such as IPFS. These gateways can be abused to host phishing pages and malware that are difficult to remove, but they also provide legitimate access to decentralized content.
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block Decentralized Web Gateways
+
+## High-Risk TLDs :new:
+
+Automatically blocks domains under top-level domains that NextDNS identifies as having an unusually high proportion of phishing or other abusive activity. NextDNS reviews the list periodically and may make exceptions for legitimate sites.
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block High-Risk TLDs
+
+## Parked Domains
+
+Blocks parked domains: domains registered but not actively used for a website, often displaying advertising or placeholder pages. Parked domains can also be used for redirects and malicious activity.
+
 ![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Block Parked Domains
-## Block Top-Level Domains (TLDs) <sup><sup>[1](https://webtribunal.net/blog/tld-statistics/) [2](https://www.spamhaus.org/reputation-statistics/cctlds/domains/) [3](https://bleepingcomputer.com/news/security/verified-twitter-accounts-hacked-to-send-fake-suspension-notices/) [4](https://github.com/DandelionSprout/adfilt/blob/master/Dandelion%20Sprout's%20Anti-Malware%20List.txt) [5](https://github.com/DandelionSprout/adfilt/issues/659#issuecomment-1284845803) </sup></sup>
 
-> [!IMPORTANT]
-> Blocking [TLDs](https://www.geeksforgeeks.org/components-of-a-url) risks blocking legitimate sites along with malicious ones, since this feature stops both site navigations and subrequests. However, the entries below should allow for everyday browsing while offering protection against commonly abused TLDs.
-
-<details><summary>Click me to view TLDs</summary>
-
-```
-.autos
-.best
-.bid
-.boats
-.boston
-.boutique
-.charity
-.christmas
-.dance
-.fishing
-.hair
-.haus
-.loan
-.loans
-.men
-.mom
-.name
-.review
-.rip
-.skin
-.support
-.tattoo
-.tokyo
-.voto
-```
-
-</details>
-
-You can find additional entries on [Most Abused TLDs](https://github.com/hagezi/dns-blocklists?tab=readme-ov-file#tlds), but you may need to [allowlist](https://github.com/yokoffing/NextDNS-Config#allowlist-white_check_mark) sites on occasion. *If you plan to [set-and-forget](https://glosbe.com/en/en/set-and-forget) your configuration, skip this step.*
-
-## Block Child Sexual Abuse Material
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Block Child Sexual Abuse Material
-
-***
+---
 
 # Privacy :lock:
-Privacy features limit the amount of data companies can collect about you.
 
-Because privacy is a [spectrum](https://blog.thenewoil.org/the-privacy-myth-binary-vs-spectrum), what you need varies on your [threat model](https://thenewoil.org/en/guides/prologue/threat-model/), interest, and skillset.<sup>^[*why should I care? I have nothing to hide*](https://medium.com/@FabioAEsteves/i-have-nothing-to-hide-why-should-i-care-about-my-privacy-f488281b8f1d)</sup>
+Privacy settings reduce advertising and tracking at the DNS level. The right balance depends on how much filtering you want and how much troubleshooting you are willing to do.
 
-## Blocklists <sup><sup>[1](https://github.com/nextdns/blocklists/tree/main/blocklists)</sup></sup>
+## Blocklists
 
-Blocklists filter out ads, [trackers](https://www.freecodecamp.org/news/what-you-should-know-about-web-tracking-and-how-it-affects-your-online-privacy-42935355525/), and malicious sites. Hundreds of volunteers contribute to these lists in the [open-source](https://opensource.com/resources/what-open-source) community, and they are the undercover heroes who make blocking ads at scale possible.
+Blocklists contain domains associated with advertising, tracking, and other unwanted activity. Using several overlapping lists can increase false positives without providing much additional protection.
 
-We recommend you **remove** the [NextDNS Ads & Trackers Blocklist](https://github.com/nextdns/blocklists/blob/main/blocklists/nextdns-recommended.json) and **add** the [minimum](https://www.reddit.com/r/nextdns/comments/1048xeg/do_you_use_nextdns_blocklist_as_the_primary/j33wnz2/?context=3) number of useful lists.
+The profile shown in the reference screenshots uses:
 
-### Which blocklist should I use?
+| Blocklist                                                           | Purpose                                                                                                                                    |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| [HaGeZi - Multi ULTIMATE](https://github.com/hagezi/dns-blocklists) | A highly comprehensive list for ads, trackers, telemetry and other unwanted domains. It prioritizes stronger filtering over compatibility. |
+| [OISD](https://oisd.nl/)                                            | An additional consolidated list intended to block ads and trackers while preserving everyday usability.                                    |
 
-A great question to ask is: "How much do I want to deal with the inconveniences of [false positives](https://csrc.nist.gov/glossary/term/false_positive)?"
+**Compatibility note:** HaGeZi Multi ULTIMATE is an aggressive choice. It can interfere with websites, apps, device features and services that rely on domains included in the list. Start with a less aggressive list if you prefer a set-and-forget configuration. Review the maintainers' current documentation before combining lists; overlap does not automatically improve protection.
 
-Here are the suggested blocklists, based on past issues and observations:
+For alternatives and current list variants, consult [HaGeZi's documentation](https://github.com/hagezi/dns-blocklists/wiki/FAQ#whatshouldiuse).
 
-|     **Blocklists**   |                              **Rationale**                                             |
-|:--------------------:|:--------------------------------------------------------------------------------------:|
-| HaGeZi - <br>Multi **NORMAL**<sup>[1](https://github.com/hagezi/dns-blocklists/blob/main/statistics.md#multi)</sup> <br>+ <br>OISD<sup>[2](https://www.reddit.com/r/nextdns/comments/1ia9bz0/comment/mdy61v9/)</sup> | Block tracker, ad, and badware requests without issues ([set-and-forget](https://glosbe.com/en/en/set-and-forget)). |
-| HaGeZi - <br>Multi **PRO**<sup>[3](https://github.com/hagezi/dns-blocklists/blob/main/statistics.md#pro)</sup> | Block more requests, usually without issues (recommended). |
-| HaGeZi - <br>Multi **PRO++**<sup>[4](https://github.com/hagezi/dns-blocklists/blob/main/statistics.md#proplus)</sup> | Block more requests at the risk of site breakage. <br> [Report](https://github.com/hagezi/dns-blocklists/issues/new/choose) occasional site and app issues. |
+## Native Tracking
 
-> [!TIP]
-> Use different blocklists on separate DNS profiles (e.g., NORMAL for your router and PRO++ for your web browser).
+Native Tracking targets telemetry and tracking domains used by operating systems, devices and connected services.
 
-You can also check out Hagezi's own [recommendations](https://github.com/hagezi/dns-blocklists/wiki/FAQ#whatshouldiuse).
+The screenshot shows no native-tracking categories configured. Add only the device manufacturers or platforms present on your network, and review the resulting blocks for unexpected effects.
 
-### Why Hagezi?
-[Hagezi](https://github.com/hagezi/dns-blocklists) block ads, trackers, native device trackers, and badware. He maintains a sensible allowlist, handles false positives quickly, and communicates known issues to blocklists maintainers. Hagezi builds his blocklists using many of the same original [sources](https://github.com/hagezi/dns-blocklists/blob/main/sources.md) that feed into other popular lists like OISD and 1Hosts. He also adds his own unique sources, rather than just repackaging other combined blocklists.
+## Block Rotating Ad Domains
 
-You may also wonder why other lists are not utilized. This is because many list maintainers:
-* do not remove [false positives](https://csrc.nist.gov/glossary/term/false_positive) and/or are no longer active <sup>[1](https://github.com/lightswitch05/hosts/issues/356) [2](https://github.com/EnergizedProtection/block/issues/916)</sup>
-* already [aggregate](https://www.reddit.com/r/nextdns/comments/ys3s1s/confused_about_blocklists/ivxdcd2/?context=3) common blocklists into their own list (Easylist/Fanboy, AdGuard, Steven Black, etc.) <sup>[1](https://github.com/badmojr/1Hosts/blob/master/-data/lists/assets.txt) [2](https://oisd.nl/includedlists/big/0) [3](https://github.com/jerryn70/GoodbyeAds/blob/master/Docs/Sources.md) [4](https://github.com/hagezi/dns-blocklists/blob/main/sources.md#sources) </sup>
-* offer no meaningful additional coverage when compared with the chart combinations above
+Detects advertising infrastructure that changes domains frequently. This can help block ad domains before they are incorporated into regularly maintained blocklists.
 
-## Native Tracking Protection <sup><sup>[1](https://github.com/nextdns/native-tracking-domains/tree/main/domains)</sup></sup>
-> [!CAUTION]
-> Leave this feature enabled if you use something other than the [recommended blocklists](https://github.com/yokoffing/NextDNS-Config#privacy-lock) (see https://github.com/yokoffing/NextDNS-Config/issues/76).
+![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Block Rotating Ad Domains
 
-If you decide to use this feature, then add all the device brands that you use.
+## Block Disguised Third-Party Trackers
 
-<details>
+Detects third-party tracking services that disguise themselves as first-party domains, a technique sometimes used to work around browser tracking protections.
 
-	Windows
-	Apple
-	Samsung
-	Xiaomi
-	Huawei
-	Amazon Alexa
-	Roku
-	Sonos
+![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Block Disguised Third-Party Trackers
 
-</details>
+## Allow Tracking Links
 
-## Block Disguised Third-Party Trackers <sup><sup>[1](https://github.com/nextdns/cname-cloaking-blocklist/blob/master/domains) [2](https://www.reddit.com/r/nextdns/comments/10nenu3/disguised_trackers_are_blocked_regardless_of) [3](https://medium.com/nextdns/cname-cloaking-the-dangerous-disguise-of-third-party-trackers-195205dc522a) [4](https://arxiv.org/pdf/2102.09301.pdf) [5](https://tma.ifip.org/2020/wp-content/uploads/sites/9/2020/06/tma2020-camera-paper66.pdf) </sup></sup>
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block Disguised Third-Party Trackers
+Allows tracking links found in emails, search results and shopping websites to work when clicked. NextDNS states that it hides the user's IP address from the tracking services when this feature is used.
 
-The domain [list](https://github.com/nextdns/cname-cloaking-blocklist/blob/master/domains) hasn't been updated in years, and it blocks some referral domains that **Allow Affiliate & Tracking Links** doesn't unblock. NextDNS blocks [CNAME records](https://en.wikipedia.org/wiki/CNAME_record) by default, even with this list disabled.
+Disabling this option offers stricter link-tracking protection, but some email or website links may not work as expected.
 
-## Allow Affiliate & Tracking Links <sup><sup>[1](https://github.com/nextdns/click-tracking-domains) [2](https://x.com/NextDNS/status/1539229377560461312) </sup></sup>
-> [!TIP]
-> Your IP address will automatically be hidden (via [TCP](https://educba.com/what-is-tcp-ip) [proxying](https://en.wikipedia.org/wiki/Proxy_server#/media/File:Proxy_concept_en.svg)) to preserve your privacy.<p>
-
-> [!WARNING]
-> Disabling this setting prevents some email links from opening properly.
-
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Allow Affiliate & Tracking Links
-
-***
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Allow Tracking Links
 
 # Parental Control :family_man_woman_boy:
+
+Parental Control can restrict access to selected websites, apps, games and content categories. These controls are optional and should reflect the needs of the people using the network.
+
+## Websites, Apps & Games
+
+Use this section to restrict a specific website, application or game. Add entries only when you have a clear reason to block that service.
+
+## Categories
+
+The profile shown in the reference screenshot has the following categories enabled:
+
+- **Gambling:** Blocks gambling-related websites and apps.
+- **Dating:** Blocks dating websites and apps.
+
+![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Gambling
+
+![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Dating
+
+Choose categories according to your household's requirements. These are not universal recommendations for every user.
+
+## Recreation Time
+
+Allows selected websites, apps, games or categories to become accessible during scheduled periods. Configure this only when time-based access is needed.
+
+## SafeSearch
+
+Forces supported search engines to filter explicit results. It may also prevent access to search engines that do not support this feature.
+
+![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Enforce SafeSearch
+
 ## YouTube Restricted Mode
+
+Filters potentially mature YouTube videos and can hide comments. This is an optional content restriction.
+
 ![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Enforce YouTube Restricted Mode
-## Block Bypass Methods <sup><sup>[1](https://github.com/nextdns/dns-bypass-methods)</sup></sup>
-Block tools that can bypass NextDNS filtering, such as VPNs, proxies, Tor software, and encrypted DNS services.
-> [!CAUTION]
-> Enabling this setting causes unintended behavior.
+
+## Block Bypass Methods
+
+Attempts to prevent devices on the network from bypassing NextDNS filtering through VPNs, proxies, Tor-related software and other encrypted DNS providers.
+
+This can interfere with legitimate VPN, privacy and networking tools. Leave it disabled unless enforcing network-wide filtering is an explicit requirement.
 
 ![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Block Bypass Methods
 
-***
-
-# Denylist :no_entry:
-
-Denylist entries are always blocked. These entries may further harden some profiles while not interfering with everyday browsing.
-
-### iCloud Private Relay
-
-[iCloud Private Relay](https://support.apple.com/en-us/102602) can override DNS settings on devices, preventing NextDNS from protecting them.
-
-Some DoH providers block this feature automatically.
-
-	mask.icloud.com	
-
-> [!CAUTION]
-> The domains below may prevent external images from loading in Apple mail clients. You don't need these unless you're running a very aggressive profile.
-
-And possibly:
-
-  	apple-relay.cloudflare.com
-    apple-relay.fastly-edge.com
-	doh.dns.apple.com
-	doh.dns.apple.com.v.aaplimg.com
-    mask-api.icloud.com
-    mask-h2.icloud.com
-    mask-canary.icloud.com
-    mask.apple-dns.net
-
-***
-
-# Allowlist :white_check_mark:
-
-Allowlist entries always resolve. These entries may be needed for aggressive DNS profiles to relax their rules.
-
-### NextDNS
-
-Allow NextDNS itself in case a filterlist goes [haywire](https://help.nextdns.io/t/m1hs207/energized-ultimate-lists-blocking-nextdns) and blocks your access.
-
-	nextdns.io
-
-<details><summary>Click here to view more entries</summary>
-
-### Facebook / Instagram <sup><sup>[1](https://github.com/jerryn70/GoodbyeAds/issues/309)</sup></sup> 
-
-	graph.facebook.com
-	graph.instagram.com
-	i.instagram.com
-	b-graph.facebook.com
-
-If you're still having issues, try [these](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/share/facebook.txt):
-	
-	connect.facebook.com
-	connect.facebook.net
-	graph-fallback.facebook.com
-	z-m-graph.facebook.com
-	graph-fallback.instagram.com
-
-### Apple device updates <sup><sup>[1](https://github.com/badmojr/1Hosts/issues/536) [2](https://github.com/badmojr/1Hosts/issues/562) [3](https://github.com/nextdns/metadata/pull/1132#issuecomment-1331733770)
-
-A [known tracking domain](https://gizmodo.com/apple-iphone-analytics-tracking-even-when-off-app-store-1849757558), but it's needed for device updates.
-
-	xp.apple.com
-
-### Apple iMessage GIFs <sup><sup>[1](https://github.com/badmojr/1Hosts/issues/560)</sup></sup> / Spotlight Search <sup><sup>[2](https://github.com/badmojr/1Hosts/issues/562)</sup></sup> 
-
-	smoot.apple.com
-
-### Apple Store <sup><sup>[1](https://www.reddit.com/r/nextdns/comments/xx4cwn/solutionapple_store_connection_issues)</sup></sup> 
-
-	amp-api-edge.apps.apple.com
-	amp-api-search-edge.apps.apple.com
-
-### Windows
-
-This [request](https://oisd.nl/excludes.php?w=settings-win.data.microsoft.com) is blocked when using NextDNS' [Native Tracking](https://github.com/yokoffing/NextDNS-Config#native-tracking-protection-1) list (Windows)
-
-	settings-win.data.microsoft.com
-
-### Xbox achievements
-
-	v10.events.data.microsoft.com
-	v20.events.data.microsoft.com
-
-### Xiaomi device updates
-
-	update.intl.miui.com
-
-### Xiaomi USB debugging (Security settings)
-
-	srv.sec.intl.miui.com
-
-### Google Nest usage metrics <sup><sup>[1](https://www.reddit.com/r/nextdns/comments/yzvnuw/nest_usage_metrics_being_blocked)</sup></sup> 
-
-	logsink.devices.nest.com
-
-### Yahoo Mail <sup><sup>[1](https://github.com/hagezi/dns-blocklists/issues/269)</sup></sup>
-
-	consent.yahoo.com
-	guce.oath.com
-	pr.comet.yahoo.com
-
-### [Spectrum](https://spectrum.net) login <sup><sup>[1](https://github.com/badmojr/1Hosts/issues/640)</sup></sup>
-
-	pov.spectrum.net
-
-### Zoom <sup><sup>[1](https://oisd.nl/excludes.php?w=log.zoom.us) [2](https://oisd.nl/excludes.php?w=us04logfiles.zoom.us)</sup></sup> 
-
-	logfiles.zoom.us
-	us04logfiles.zoom.us
-	us04zpns.zoom.us
-
-### YouTube history
-
-	s.youtube.com
-
-### Hulu <sup><sup>[1](https://github.com/badmojr/1Hosts/issues/762)</sup></sup>
-
-	ads-fa-darwin.hulustream.com
-
-### Epic Games Launcher <sup><sup>[1](https://github.com/badmojr/1Hosts/issues/643)</sup></sup>
-
-	eulatracking-public-service-prod06.ol.epicgames.com
-
-### NVIDIA Gefore Experience <sup><sup>[1](https://github.com/badmojr/1Hosts/issues/650)</sup></sup>
-	
-	gfe.nvidia.com
-	nvgs.nvidia.cn
-
-### Chick-Fil-A App <sup><sup>[1](https://www.reddit.com/r/nextdns/comments/zaqio0/comment/iz7v9di/?utm_source=share&utm_medium=web2x&context=3)</sup></sup>
-
-	tmetrix.my.chick-fil-a.com
-
-### [imgur](https://imgur.com) <sup><sup>[1](https://github.com/lightswitch05/hosts/issues/358) [2](https://www.reddit.com/r/nextdns/comments/t3jmvk/imgur_loads_then_goes_blank_no_matter_which)</sup></sup>
-
-	js.media-lab.ai
-
-### [CBS](https://cbsnews.com/live) News livestream <sup><sup>[1](https://github.com/nextdns/metadata/issues/1030) [2](https://github.com/hagezi/dns-blocklists/issues/422)</sup></sup> 
-
-	doppler-config.cbsivideo.com
-	production-cmp.isgprivacy.cbsi.com
-	pubads.g.doubleclick.net
-	tags.tiqcdn.com 
-
-### [Paramount+](https://www.paramountplus.com/)
-
-Paramount+ uses certain domains to display ads. These domains must be accessible to allow Paramount+ content to load (even for viewers with ad-free plans).
-
-:warning: However, because many sites use these domains for ads, allowing them could result in more ads being shown on other sites you visit.
-
-    imasdk.googleapis.com
-    pubads.g.doubleclick.net
-
-Users have [reported](https://www.reddit.com/r/nextdns/comments/v84ag6/paramount_plus/) that the following domains also may need to be allowed:
-
-    cbsaavideo.com
-    cbsi.com
-    conviva.com
-    convivia.com
-    demdex.net
-    dns-clientinfo.cbsivideo.com
-    partnerad.l.doubleclick.net
-    saa.cbsi.com
-    summerhamster.com (yes, really)
-    udm.scorecardresearch.com
-
-### [FiveThirtyEight](https://fivethirtyeight.com) videos / [National Geographic](https://nationalgeographic.com) website <sup><sup>[1](https://github.com/notracking/hosts-blocklists/issues/788)</sup></sup>
-
-	dcf.espn.com
-
-### [Men's Health](https://menshealth.com/nutrition/a40868905/chris-hemsworth-chicken-pasta-bake-recipe-centr) videos <sup><sup>[1](https://github.com/badmojr/1Hosts/issues/651)</sup></sup>
-
-	glimmer.hearstapps.com
-
-</details>
-
-***
+---
 
 # Settings :gear:
 
+The Settings tab contains profile-level logging, privacy, performance and compatibility options. The profile name and administrative actions are intentionally omitted because they are specific to an individual account.
+
 ## Logs
-**Storage location** → Switzerland
+
+The reference profile has logging enabled, with both client IP addresses and queried domains recorded. Its retention period is set to two years, and the storage location is Switzerland.
+
+Logging makes the Logs and Analytics tabs more useful, but it also means retaining sensitive information about network activity. NextDNS allows users to choose what is logged, how long it is retained and where it is stored.
+
+**Privacy consideration:** Do not treat the screenshot's two-year retention or client-IP logging as a default recommendation. For a privacy-focused setup, consider disabling logs or collecting only the information you genuinely need, with the shortest practical retention period.
+
+- Enable Logs: **Enabled** in the reference profile
+- Log client IP addresses: **Enabled**
+- Log domains: **Enabled**
+- Retention: **2 years**
+- Storage location: **Switzerland**
+
+See the [NextDNS Privacy Policy](https://nextdns.io/privacy) for details about logging and data retention.
 
 ## Block Page
-> [!CAUTION]
-> Enabling this setting may cause site navigation issues if the [NextDNS Root CA](https://help.nextdns.io/t/g9hmv0a/how-to-install-and-trust-nextdns-root-ca) is not on your devices. Also, this setting breaks [Paypal 2FA](https://github.com/hagezi/dns-blocklists/issues/2335), [iCloud Private Relay](https://help.nextdns.io/t/g9hdska), [Microsoft Teams](https://www.reddit.com/r/nextdns/comments/176u2x6/comment/k4pp3ti/?context=3), [Yahoo! Mail](https://github.com/hagezi/dns-blocklists/issues/269#issuecomment-1409644343), the NAVER app, [Hoyolab app](https://help.nextdns.io/t/g9yxqcd/nextdns-blocking-hoyolab), and possibly [banking apps](https://help.nextdns.io/t/83yxjgx/most-common-problem-with-nextdns).
+
+Displays a block page when NextDNS blocks a domain. This can make it clearer why a page did not load, but may introduce compatibility issues and can require the NextDNS Root CA for some HTTPS block-page behavior.
 
 ![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Enable Block Page
 
-## Anonymized EDNS Client Subnet <sup><sup>[1](https://help.nextdns.io/t/m1hmv04/what-is-edns-client-subnet-ecs) </sup></sup>
+## Anonymized EDNS Client Subnet
+
+NextDNS's implementation of EDNS Client Subnet is designed to provide location information useful to content delivery networks while avoiding disclosure of the user's full IP address to authoritative DNS servers.
+
+Disabling this setting disables ECS information rather than sending an un-anonymized client subnet.
+
 ![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Enable Anonymized EDNS Client Subnet
-## Cache Boost <sup><sup>[1](https://www.reddit.com/r/nextdns/comments/girmcf/new_setting_cache_boost/)</sup></sup>
+
+See the [NextDNS explanation of Anonymized ECS](https://help.nextdns.io/t/m1hmv04/what-is-edns-client-subnet-ecs).
+
+## Cache Boost
+
+Enforces a minimum DNS cache time-to-live (TTL) to reduce repeated DNS queries. This may improve performance, although changes to DNS records can take longer to be reflected while cached.
+
 ![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Enable Cache Boost
 
-## CNAME Flattening <sup><sup>[1](https://medium.com/nextdns/nextdns-added-cname-uncloaking-support-becomes-the-first-cross-platform-solution-to-the-problem-e3f437f84342) [2](https://developers.cloudflare.com/dns/cname-flattening/) [3](https://advancedweb.hu/what-is-cname-flattening-and-how-it-helps-redirecting-the-apex-domain) </sup></sup>
-> [!WARNING]
-> Enabling this feature may break compatibility with [Yahoo! Mail](https://github.com/hagezi/dns-blocklists/issues/269#issuecomment-1409644343) and cause issues with certain blocklists.
+## CNAME Flattening
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Enable CNAME Flattening
+Prevents CNAME-chasing resolvers from making unnecessary queries and adding intermediate domains to logs. It can also affect how CNAME-based services and filtering behave, so investigate compatibility issues if a service stops working.
+
+![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Enable CNAME Flattening
 
 ## Bypass Age Verification
+
+Automatically bypasses age-verification checks used by supported websites. This is not a general privacy or security feature.
+
+Only enable it if you are legally eligible to access the relevant content and understand the legal requirements that apply in your jurisdiction.
+
 ![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Bypass Age Verification
 
-## Web3 <sup><sup> [1](https://x.com/NextDNS/status/1491034351391305731) [2](https://gabygoldberg.notion.site/f7050e62461143d49345e7b46eb5576b)</sup></sup>
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.svg) Enable Web3
-<p>
-Leave disabled unless you use crypto-related stuff.
+## Web3
 
-***
+Allows DNS resolution for decentralized web domains and gateways, such as ENS and IPFS. Enable this if you use these services; otherwise, it may not be necessary.
+
+![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.svg) Enable Web3
+
 # FAQ :question:
 
 ## How do I signup for NextDNS?
+
 Click [here](https://nextdns.io/?from=xujj63g5) to get started.
 
 ## Why am I still seeing ads?
+
 Not all ads can be blocked at the DNS level.<sup>[1](https://www.reddit.com/r/nextdns/comments/14nsfhv/comment/jq982bi/?context=3) [2](https://www.reddit.com/r/nextdns/comments/13urdda/ads_on_manga_sites/)</sup> You will need an [ad blocker](https://github.com/yokoffing/NextDNS-Config#i-need-a-browser-with-ad-blocking-which-one-should-i-choose) to block what's leftover.
 
 This is because not all ads come from third-party domains; some ads come directly from the site you're visiting, like [YouTube](https://discourse.pi-hole.net/t/how-do-i-block-ads-on-youtube/253/2). DNS blockers stop the resolution of a domain, and content blockers filter page content. Click [here](https://github.com/yokoffing/NextDNS-Config/tree/main#i-need-a-browser-with-ad-blocking-which-one-should-i-choose) to easily install a lightweight ad blocker.
 
 ## I need a browser with ad blocking. Which one should I choose?
+
 Choosing a browser is about as intimate as [choosing a starter Pokémon](https://www.youtube.com/watch?v=F_8htiBjTCY), so here's a few caveats:
-* The best browser on paper may not work well in real world usage.
-* Browsers are tools! Use a variety of browsers depending on what you need to do.
-* You should use various browsers (or browser profiles) for different areas of life (e.g., work, school, personal).
+
+- The best browser on paper may not work well in real world usage.
+- Browsers are tools! Use a variety of browsers depending on what you need to do.
+- You should use various browsers (or browser profiles) for different areas of life (e.g., work, school, personal).
 
 We based the recommendations below on a combination of effectiveness, resource efficiency, features, and ease of use.
 
-| OS | Browser | Content Blocker |
-|---|---|---|
-| iOS | [Safari](https://www.privacyguides.org/en/mobile-browsers/#safari) | [wBlock](https://apps.apple.com/us/app/wblock/id6746388723), [uBlock Origin Lite](https://apps.apple.com/us/app/ublock-origin-lite/id6745342698), or [AdGuard](https://www.privacyguides.org/en/browser-extensions/?h=adguard#adguard) |
-| Android | [Brave](https://www.privacyguides.org/en/mobile-browsers/#brave) | Built-in blocker |
-| Windows <br> macOS <br> Linux | [Firefox](https://www.mozilla.org/en-US/firefox/new/) (with [Betterfox](https://github.com/yokoffing/Betterfox#betterfox)) <p><p> [Brave](https://www.privacyguides.org/en/desktop-browsers/#brave) <p><p> [Helium](https://helium.computer/) | [uBlock Origin](https://addons.mozilla.org/blog/ublock-origin-everything-you-need-to-know-about-the-ad-blocker/) <p><p> Built-in blocker or [uBlock Origin](https://addons.mozilla.org/blog/ublock-origin-everything-you-need-to-know-about-the-ad-blocker/) |  |
+| OS                            | Browser                                                                                                                                                                                                                                       | Content Blocker                                                                                                                                                                                                                                              |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --- |
+| iOS                           | [Safari](https://www.privacyguides.org/en/mobile-browsers/#safari)                                                                                                                                                                            | [wBlock](https://apps.apple.com/us/app/wblock/id6746388723), [uBlock Origin Lite](https://apps.apple.com/us/app/ublock-origin-lite/id6745342698), or [AdGuard](https://www.privacyguides.org/en/browser-extensions/?h=adguard#adguard)                       |
+| Android                       | [Brave](https://www.privacyguides.org/en/mobile-browsers/#brave)                                                                                                                                                                              | Built-in blocker                                                                                                                                                                                                                                             |
+| Windows <br> macOS <br> Linux | [Firefox](https://www.mozilla.org/en-US/firefox/new/) (with [Betterfox](https://github.com/yokoffing/Betterfox#betterfox)) <p><p> [Brave](https://www.privacyguides.org/en/desktop-browsers/#brave) <p><p> [Helium](https://helium.computer/) | [uBlock Origin](https://addons.mozilla.org/blog/ublock-origin-everything-you-need-to-know-about-the-ad-blocker/) <p><p> Built-in blocker or [uBlock Origin](https://addons.mozilla.org/blog/ublock-origin-everything-you-need-to-know-about-the-ad-blocker/) |     |
 
 At the end of the day, if you're using [NextDNS](https://nextdns.io/?from=xujj63g5) + any browser with an ad blocker, you have more coverage than most people.
 
 ## Should I pay for NextDNS?
+
 For the rich features it provides, [NextDNS](https://nextdns.io/?from=xujj63g5) is very affordable at $19.90/year for unlimited devices. NextDNS pays for itself if it saves my family from a malicious incident.
 
 ## Does the amount of features enabled affect the speed of NextDNS?<sup>[1](https://github.com/yokoffing/NextDNS-Config/issues/12#issue-1465457977) [2](https://www.reddit.com/r/nextdns/comments/135utai/comment/jilbus8/?=&context=3)</sup>
@@ -428,51 +322,33 @@ For the rich features it provides, [NextDNS](https://nextdns.io/?from=xujj63g5) 
 The number of settings you toggle on will not affect your DNS latency.
 
 ## Do I need to set DoH at browser-level if I already use NextDNS at system-level?
-Unless you use a separate profile for the browser, it is [not neccessary](https://www.reddit.com/r/nextdns/comments/yfjvqy/is_it_redundant_to_set_at_doh_at_browserlevel_if/iu3vjzt/?context=3). However, I recommend [setting it in your web browser](https://itechtics.com/dns-over-https/#how-to-enable-or-disable-dns-over-https-in-your-browsers) anyway. 
+
+Unless you use a separate profile for the browser, it is [not neccessary](https://www.reddit.com/r/nextdns/comments/yfjvqy/is_it_redundant_to_set_at_doh_at_browserlevel_if/iu3vjzt/?context=3). However, I recommend [setting it in your web browser](https://itechtics.com/dns-over-https/#how-to-enable-or-disable-dns-over-https-in-your-browsers) anyway.
 
 ## I have a router profile and a device profile. Which one does my device use?
+
 The device will use the profile set by the [NextDNS](https://nextdns.io/?from=xujj63g5) app or the installed [root CA](https://help.nextdns.io/t/g9hmv0a/how-to-install-and-trust-nextdns-root-ca). However, if the device has not been configured to use a separate profile, then it will use the wifi/router configuration.<sup>[1](https://www.reddit.com/r/nextdns/comments/yf4hnv/question_about_home_router_and_app_running_in/)</sup>
 
 ## What is the difference between security, privacy, and anonymity?
+
 See [article](https://thenewoil.org/en/guides/prologue/secprivanon/) | [video](https://www.youtube.com/watch?v=Wpkh-hfULgE)
 
 ## Does NextDNS hide activity from my Internet Service Provider (ISP)?
+
 Encrypted DNS queries boost privacy and security. This encryption stops your ISP from seeing what websites you search for and visit.
 
 However, encrypted DNS does not hide website IP addresses from your ISP. While your ISP cannot see the specific domain you want to access, they can see that you contact DNS servers like Cloudflare or AWS. If you repeatedly send data to a certain IP address, your ISP can guess you are visiting a website at that address.
 
 ## Do I need a VPN?
+
 IVPN [argues](https://www.ivpn.net/blog/why-you-dont-need-a-vpn/) you only need a VPN for three reasons. Mainly, in order to:
 
 1. Hide your real IP address from websites and peer-to-peer networks, which prevents ISPs and mobile carriers from tracking your online activity.
 
-2. Guard against [man in the middle](https://en.wikipedia.org/wiki/Man-in-the-middle_attack) and other [common attacks](https://en.wikipedia.org/wiki/Evil_twin_(wireless_networks)) on public Wi-Fi networks in places like airports, hotels, cafes, and libraries.
+2. Guard against [man in the middle](https://en.wikipedia.org/wiki/Man-in-the-middle_attack) and other [common attacks](<https://en.wikipedia.org/wiki/Evil_twin_(wireless_networks)>) on public Wi-Fi networks in places like airports, hotels, cafes, and libraries.
 
 3. Bypass censorship or geographic restrictions, allowing you to access blocked websites and content.
 
 Ultimately, you don't need a VPN unless your [threat model](https://thenewoil.org/en/guides/prologue/threat-model/) demands it. Here are VPN suggestions from [Techlore](https://www.techlore.tech/vpn.html) and [Tom Spark Reviews](https://www.vpntierlist.com/vpn-tier-list-2024) if it does.
 
-***
-# Mentions :books:
-
-### User Comments
-* See [here](https://socialgrep.com/search?query=yokoffing%2Cnextdns)
-
-### YouTube
-* [The ULTIMATE Guide to Mastering NextDNS!](https://www.youtube.com/watch?v=WUG57ynLb8I&t=2230s) | [clarifications](https://github.com/techlore/channel-content/issues/43) (July 2023) 
-
-### Articles
-* [Knot Resolver — with ad blocking](https://blog.cavelab.dev/2022/12/knot-resolver-ad-blocking/) (Dec 2022)
-* [Privacy Toolkit: NextDNS](https://stephenbolen.com/privacy-toolkit-nextdns/#:~:text=I%20found%20a%20wonderful%20guide%20on%20GitHub%20that%20walks%20through%20the%20optimal%20NextDNS%20configuration) (Sept 2022)
-
-### Guides
-* [A comprehensive guide to setting up NextDNS](https://itsjake.me/blog/a-comprehensive-guide-to-setting-up-nextdns/) (Sept 2023)
-* [FMHY: DNS Adblocking](https://github.com/nbats/FMHYedit/blob/main/AdblockVPNGuide.md#-dns-adblocking) → NextDNS → Guide
-* [hagezi/dns-blocklists](https://github.com/hagezi/dns-blocklists#department_store-nextdns---limited-freepaid-) → Online DNS Services
-
-### Contributions
-* [Hagezi](https://github.com/hagezi/dns-blocklists/issues?q=author%3Ayokoffing) | [mentions](https://github.com/hagezi/dns-blocklists/issues?q=mentions%3Ayokoffing)
-* [1Hosts](https://github.com/badmojr/1Hosts/issues?q=author%3Ayokoffing)
-* [Easylist](https://github.com/easylist/easylist/issues?q=author%3Ayokoffing)
-* [uBlock Origin](https://github.com/uBlockOrigin/uAssets/issues?q=author%3Ayokoffing)
-* [AdGuard](https://github.com/AdguardTeam/AdguardFilters/issues?q=author%3Ayokoffing)
+---
