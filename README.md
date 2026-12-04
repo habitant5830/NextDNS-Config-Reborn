@@ -230,7 +230,55 @@ NextDNS Parental Control provides filtering options for websites, applications, 
 
 ## Websites, Apps & Games
 
-Block specific websites, applications, or games by adding them to this section.
+This section allows you to block individual websites, applications, games, and online services by selecting their predefined entries.
+
+Available services include:
+
+- TikTok
+- Instagram
+- X
+- Tinder
+- Facebook
+- Snapchat
+- Reddit
+- YouTube
+- Telegram
+- Roblox
+- Tumblr
+- Twitch
+- Discord
+- VK
+- 9GAG
+- Fortnite
+- Messenger
+- League of Legends
+- Dailymotion
+- Pinterest
+- Minecraft
+- BeReal
+- Xbox
+- Vimeo
+- Netflix
+- Steam
+- Imgur
+- Mastodon
+- Prime Video
+- Hulu
+- Blizzard
+- PlayStation Network
+- HBO Max
+- Disney+
+- Skype
+- Signal
+- Google Chat
+- eBay
+- WhatsApp
+- Spotify
+- Amazon
+- ChatGPT
+- Zoom
+
+**Note:** NextDNS may add, remove, or modify the available service entries over time.
 
 ## Categories
 
