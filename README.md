@@ -79,11 +79,11 @@ NextDNS can use Google Safe Browsing to block malicious and phishing domains. Th
 
 ## Newly Registered Domains
 
-Blocks domains registered less than 30 days ago. Newly registered domains are sometimes used in malicious campaigns, but legitimate new websites can also be affected.
+Blocks domains registered less than 30 days ago. Newly registered domains are frequently used in phishing campaigns, malware distribution, and other malicious activities, although legitimate new websites can also be affected.
 
-❌ Block Newly Registered Domains
+✅ Block Newly Registered Domains
 
-**Why disabled:** May block legitimate websites that have only recently been registered.
+**Why enabled:** Helps protect against threats involving newly registered domains, which may have little or no reputation history. If a legitimate website is blocked, create an exception for that domain.
 
 ## Newly Active Domains
 
@@ -111,19 +111,19 @@ Blocks domains hosted on free web-hosting services. These platforms can be abuse
 
 ## Dynamic DNS Hostnames
 
-Blocks hostnames provided by dynamic DNS services. These services allow a hostname to follow a changing IP address and can be abused by attackers, but they also have legitimate uses.
+Blocks hostnames provided by dynamic DNS services. These services allow a hostname to follow a changing IP address and can be abused to maintain access to malicious infrastructure, but they also have legitimate uses.
 
-❌ Block Dynamic DNS Hostnames
+✅ Block Dynamic DNS Hostnames
 
-**Why disabled:** May disrupt legitimate services that rely on dynamic DNS.
+**Why enabled:** Helps block potentially malicious domains that use dynamic DNS services. If you rely on dynamic DNS for self-hosted services or remote access, create an exception for the affected hostname.
 
 ## Tunneling Endpoints
 
-Blocks endpoints associated with tunneling services, including tools that can route traffic through infrastructure such as ngrok or Cloudflare Tunnel. These services can be abused to conceal malicious infrastructure, but may also be part of legitimate development, hosting, or remote-access workflows.
+Blocks endpoints associated with tunneling services, including tools such as ngrok and Cloudflare Tunnel. These services can be abused to expose malicious infrastructure or bypass network restrictions, but also have legitimate development, hosting, and remote-access uses.
 
-❌ Block Tunneling Endpoints
+✅ Block Tunneling Endpoints
 
-**Why disabled:** May interfere with legitimate development, hosting, and remote-access workflows.
+**Why enabled:** Helps prevent access to potentially malicious infrastructure hosted or exposed through tunneling services. If a legitimate service is affected, you can create an exception.
 
 ## Untrusted Certificates
 
@@ -198,6 +198,16 @@ Blocks parked domains: domains registered but not actively used for a website, o
 ✅ Block Parked Domains
 
 **Why enabled:** Helps prevent access to unused domains commonly associated with advertising, unwanted redirects, and potentially malicious activity.
+
+---
+
+### 🛠️ Managing False Positives
+
+The recommended security settings above may occasionally block legitimate websites or services. Rather than disabling an entire security feature, use NextDNS's built-in **Allowlist** to create exceptions for specific domains.
+
+**Caution:** Allowlisting a domain automatically includes all its subdomains and takes precedence over NextDNS blocking rules, including security-related restrictions. Only allowlist domains you trust.
+
+---
 
 # Privacy :lock:
 
