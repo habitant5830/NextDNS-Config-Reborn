@@ -25,6 +25,8 @@ NextDNS Config Reborn aims to make that process easier by providing an updated, 
 
 The guide is open for everyone to use, adapt, and provide feedback on.
 
+---
+
 1. **Avoid overblocking.** Favor the [law of diminishing returns](https://en.wikipedia.org/wiki/Diminishing_returns): use reputable, well-maintained [blocklists](https://github.com/yokoffing/NextDNS-Config#blocklists-1), avoid stacking overlapping filters, and allow most [top-level domains (TLDs)](https://github.com/yokoffing/NextDNS-Config#block-top-level-domains-tlds-1-2-3-4-5-) unless you have a specific reason to block them.
 
 2. **Prioritize everyday usability.** Keep the configuration practical for non-technical users, with as few exceptions or manual interventions as possible. Any necessary trade-offs are explained throughout this guide.
