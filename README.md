@@ -55,7 +55,7 @@ NextDNS Security features block domains associated with malware, phishing, and o
 
 NextDNS combines threat-intelligence sources to block domains associated with malware, phishing, and command-and-control infrastructure. The dashboard describes these feeds as being updated in real time.
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.png) Use Threat Intelligence Feeds
+![Enabled](/icons/enabled.png) Use Threat Intelligence Feeds
 
 **Why enabled:** Provides broad protection against known malicious domains using continuously updated threat-intelligence sources.
 
@@ -65,7 +65,7 @@ NextDNS uses a proprietary AI engine to analyze DNS activity and identify suspic
 
 Protections for typosquatting, combosquatting, IDN homographs, and related deceptive-domain techniques are now incorporated into this feature rather than exposed as separate toggles.
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.png) Enable AI-Driven Threat Detection
+![Enabled](/icons/enabled.png) Enable AI-Driven Threat Detection
 
 **Why enabled:** Complements threat-intelligence feeds by identifying suspicious domains and emerging threats that may not yet appear in established blocklists.
 
@@ -73,7 +73,7 @@ Protections for typosquatting, combosquatting, IDN homographs, and related decep
 
 NextDNS can use Google Safe Browsing to block malicious and phishing domains. The dashboard describes it as checking URLs against Google's Safe Browsing technology.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Enable Google Safe Browsing
+![Disabled](/icons/disabled.png) Enable Google Safe Browsing
 
 **Why disabled:** Google Safe Browsing is primarily designed for URL-level checks in browsers and applications. DNS filtering generally operates at the domain level, limiting access to the full URL. Its protection also overlaps with NextDNS's built-in threat-intelligence feeds and AI-driven detection.
 
@@ -81,7 +81,7 @@ NextDNS can use Google Safe Browsing to block malicious and phishing domains. Th
 
 Blocks domains registered less than 30 days ago. Newly registered domains are sometimes used in malicious campaigns, but legitimate new websites can also be affected.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Block Newly Registered Domains
+![Disabled](/icons/disabled.png) Block Newly Registered Domains
 
 **Why disabled:** May block legitimate websites that have only recently been registered.
 
@@ -89,7 +89,7 @@ Blocks domains registered less than 30 days ago. Newly registered domains are so
 
 Blocks domains that have only recently started being accessed or have historically had little activity. This can help catch newly activated malicious infrastructure before it develops an established reputation.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Block Newly Active Domains
+![Disabled](/icons/disabled.png) Block Newly Active Domains
 
 **Why disabled:** May affect legitimate domains with little historical activity.
 
@@ -97,7 +97,7 @@ Blocks domains that have only recently started being accessed or have historical
 
 Blocks domains with patterns commonly associated with domain-generation algorithms (DGAs), such as random-looking character strings, word combinations, or numbered sequences. Malware may use these domains to rotate its infrastructure and evade detection.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Block Algorithmically Generated Domains
+![Disabled](/icons/disabled.png) Block Algorithmically Generated Domains
 
 **Why disabled:** May occasionally flag legitimate domains with similar patterns.
 
@@ -105,7 +105,7 @@ Blocks domains with patterns commonly associated with domain-generation algorith
 
 Blocks domains hosted on free web-hosting services. These platforms can be abused to distribute phishing pages and malware, although they also host legitimate websites.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Block Free Hosting Domains
+![Disabled](/icons/disabled.png) Block Free Hosting Domains
 
 **Why disabled:** May interfere with legitimate websites hosted on free platforms.
 
@@ -113,7 +113,7 @@ Blocks domains hosted on free web-hosting services. These platforms can be abuse
 
 Blocks hostnames provided by dynamic DNS services. These services allow a hostname to follow a changing IP address and can be abused by attackers, but they also have legitimate uses.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Block Dynamic DNS Hostnames
+![Disabled](/icons/disabled.png) Block Dynamic DNS Hostnames
 
 **Why disabled:** May disrupt legitimate services that rely on dynamic DNS.
 
@@ -121,7 +121,7 @@ Blocks hostnames provided by dynamic DNS services. These services allow a hostna
 
 Blocks endpoints associated with tunneling services, including tools that can route traffic through infrastructure such as ngrok or Cloudflare Tunnel. These services can be abused to conceal malicious infrastructure, but may also be part of legitimate development, hosting, or remote-access workflows.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Block Tunneling Endpoints
+![Disabled](/icons/disabled.png) Block Tunneling Endpoints
 
 **Why disabled:** May interfere with legitimate development, hosting, and remote-access workflows.
 
@@ -129,7 +129,7 @@ Blocks endpoints associated with tunneling services, including tools that can ro
 
 Blocks domains that serve TLS certificates issued by untrusted or unknown certificate authorities, including self-signed certificates. This can help disrupt malware command-and-control infrastructure, but some legitimate private services use certificates that are not publicly trusted.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Block Untrusted Certificates
+![Disabled](/icons/disabled.png) Block Untrusted Certificates
 
 **Why disabled:** May affect private services using self-signed or privately issued certificates.
 
@@ -137,7 +137,7 @@ Blocks domains that serve TLS certificates issued by untrusted or unknown certif
 
 Blocks domains hosted on residential IP addresses rather than commercial data centers. Legitimate services can use residential hosting, while attackers may abuse compromised home devices and residential proxies.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Block Residential Hosting
+![Disabled](/icons/disabled.png) Block Residential Hosting
 
 **Why disabled:** May block legitimate services hosted on residential connections.
 
@@ -147,7 +147,7 @@ Limits DNS response payloads to help disrupt attempts to deliver hidden commands
 
 **Compatibility note:** NextDNS has confirmed that enabling this protection can strip the `ech` parameter from HTTPS records. This can prevent browsers from using Encrypted Client Hello (ECH). Consider this trade-off before enabling it, especially if ECH is important to your setup. See the [NextDNS discussion](https://help.nextdns.io/t/y4yjcxg/beta-feature-dns-payload-delivery-breaks-encrypted-client-hello-ech-by-strippingtruncating-https-records).
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Disrupt DNS Payload Delivery
+![Disabled](/icons/disabled.png) Disrupt DNS Payload Delivery
 
 **Why disabled:** Can interfere with Encrypted Client Hello (ECH), reducing browser privacy by preventing its use.
 
@@ -155,7 +155,7 @@ Limits DNS response payloads to help disrupt attempts to deliver hidden commands
 
 Blocks access to services commonly used to share text, files, or JSON/configuration data, as well as to collect incoming data. These services have legitimate uses, so enabling this setting may interfere with ordinary websites and applications.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Block Data Drop Services
+![Disabled](/icons/disabled.png) Block Data Drop Services
 
 **Why disabled:** May interfere with legitimate file-sharing and data-submission services.
 
@@ -163,7 +163,7 @@ Blocks access to services commonly used to share text, files, or JSON/configurat
 
 Blocks DNS responses that point to local network addresses. This helps protect against DNS rebinding attacks, in which a domain is made to resolve to an address on a user's private network.
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.png) Block Local Network Addresses
+![Enabled](/icons/enabled.png) Block Local Network Addresses
 
 **Why enabled:** Helps prevent DNS rebinding attacks that could expose services and devices on your local network.
 
@@ -171,7 +171,7 @@ Blocks DNS responses that point to local network addresses. This helps protect a
 
 Blocks domains associated with cryptocurrency-mining activity, helping prevent websites or scripts from using a device's resources to mine cryptocurrency without the user's consent.
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.png) Block Cryptocurrency Mining
+![Enabled](/icons/enabled.png) Block Cryptocurrency Mining
 
 **Why enabled:** Prevents known cryptocurrency-mining domains from being accessed, reducing unwanted use of device resources.
 
@@ -179,7 +179,7 @@ Blocks domains associated with cryptocurrency-mining activity, helping prevent w
 
 Blocks public gateways that provide access to decentralized web networks, such as IPFS. These gateways can be abused to host phishing pages and malware that are difficult to remove, but they also provide legitimate access to decentralized content.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Block Decentralized Web Gateways
+![Disabled](/icons/disabled.png) Block Decentralized Web Gateways
 
 **Why disabled:** May prevent access to legitimate decentralized content.
 
@@ -187,7 +187,7 @@ Blocks public gateways that provide access to decentralized web networks, such a
 
 Automatically blocks domains under top-level domains that NextDNS identifies as having an unusually high proportion of phishing or other abusive activity. NextDNS reviews the list periodically and may make exceptions for legitimate sites.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Block High-Risk TLDs
+![Disabled](/icons/disabled.png) Block High-Risk TLDs
 
 **Why disabled:** May occasionally block legitimate domains under affected top-level domains.
 
@@ -195,7 +195,7 @@ Automatically blocks domains under top-level domains that NextDNS identifies as 
 
 Blocks parked domains: domains registered but not actively used for a website, often displaying advertising or placeholder pages. Parked domains can also be used for redirects and malicious activity.
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.png) Block Parked Domains
+![Enabled](/icons/enabled.png) Block Parked Domains
 
 **Why enabled:** Helps prevent access to unused domains commonly associated with advertising, unwanted redirects, and potentially malicious activity.
 
@@ -235,23 +235,23 @@ For alternatives and current list variants, consult [HaGeZi's documentation](htt
 
 NextDNS provides native tracking lists for blocking telemetry and tracking domains associated with operating systems, devices, and connected services.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) **Apple** — iOS, macOS, tvOS
+![Disabled](/icons/disabled.png) **Apple** — iOS, macOS, tvOS
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) **Windows** — All versions
+![Disabled](/icons/disabled.png) **Windows** — All versions
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) **Samsung** — Phones, tablets, and smart TVs
+![Disabled](/icons/disabled.png) **Samsung** — Phones, tablets, and smart TVs
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) **Xiaomi** — Phones, tablets, smart TVs, and routers
+![Disabled](/icons/disabled.png) **Xiaomi** — Phones, tablets, smart TVs, and routers
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) **Alexa** — Alexa-enabled devices
+![Disabled](/icons/disabled.png) **Alexa** — Alexa-enabled devices
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) **Huawei** — Phones and tablets
+![Disabled](/icons/disabled.png) **Huawei** — Phones and tablets
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) **Roku** — All Roku devices
+![Disabled](/icons/disabled.png) **Roku** — All Roku devices
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) **LG** — Smart TVs
+![Disabled](/icons/disabled.png) **LG** — Smart TVs
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) **Sonos** — Speakers
+![Disabled](/icons/disabled.png) **Sonos** — Speakers
 
 **Note:** Much of this traffic may already be covered by the recommended blocklists. Enabling these lists may therefore result in overlapping protection.
 
@@ -261,7 +261,7 @@ Detects advertising domains that frequently change to evade conventional blockli
 
 **Note:** This feature may produce false positives and inadvertently block legitimate services.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Block Rotating Ad Domains
+![Disabled](/icons/disabled.png) Block Rotating Ad Domains
 
 ## Block Disguised Third-Party Trackers
 
@@ -269,7 +269,7 @@ Detects third-party tracking services that disguise their domains as first-party
 
 **Note:** This feature may overlap with protections provided by recommended blocklists. Consider enabling it if you use something other than the recommended blocklists.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Block Disguised Third-Party Trackers
+![Disabled](/icons/disabled.png) Block Disguised Third-Party Trackers
 
 ## Allow Tracking Links
 
@@ -277,7 +277,7 @@ Allows tracking links found in emails, search results and shopping websites to w
 
 Disabling this option offers stricter link-tracking protection, but some email or website links may not work as expected.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Allow Tracking Links
+![Disabled](/icons/disabled.png) Allow Tracking Links
 
 # Parental Control :family_man_woman_boy:
 
@@ -361,13 +361,13 @@ Allows selected websites, applications, games, or categories to be accessed duri
 
 Forces supported search engines to filter explicit results. It may also prevent access to search engines that do not support this feature.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Enforce SafeSearch
+![Disabled](/icons/disabled.png) Enforce SafeSearch
 
 ## YouTube Restricted Mode
 
 Filters potentially mature YouTube videos and can hide comments. This is an optional content restriction.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Enforce YouTube Restricted Mode
+![Disabled](/icons/disabled.png) Enforce YouTube Restricted Mode
 
 ## Block Bypass Methods
 
@@ -375,7 +375,7 @@ Attempts to prevent devices on the network from bypassing NextDNS filtering thro
 
 This can interfere with legitimate VPN, privacy and networking tools. Leave it disabled unless enforcing network-wide filtering is an explicit requirement.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Block Bypass Methods
+![Disabled](/icons/disabled.png) Block Bypass Methods
 
 ---
 
@@ -399,7 +399,7 @@ See the [NextDNS Privacy Policy](https://nextdns.io/privacy) for details about l
 
 Displays a block page when NextDNS blocks a domain. This can make it clearer why a page did not load, but may introduce compatibility issues and can require the NextDNS Root CA for some HTTPS block-page behavior.
 
-![Disabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/disabled.png) Enable Block Page
+![Disabled](/icons/disabled.png) Enable Block Page
 
 ## Anonymized EDNS Client Subnet
 
@@ -407,7 +407,7 @@ NextDNS's implementation of EDNS Client Subnet is designed to provide location i
 
 Disabling this setting disables ECS information rather than sending an un-anonymized client subnet.
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.png) Enable Anonymized EDNS Client Subnet
+![Enabled](/icons/enabled.png) Enable Anonymized EDNS Client Subnet
 
 See the [NextDNS explanation of Anonymized ECS](https://help.nextdns.io/t/m1hmv04/what-is-edns-client-subnet-ecs).
 
@@ -415,13 +415,13 @@ See the [NextDNS explanation of Anonymized ECS](https://help.nextdns.io/t/m1hmv0
 
 Enforces a minimum DNS cache time-to-live (TTL) to reduce repeated DNS queries. This may improve performance, although changes to DNS records can take longer to be reflected while cached.
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.png) Enable Cache Boost
+![Enabled](/icons/enabled.png) Enable Cache Boost
 
 ## CNAME Flattening
 
 Prevents CNAME-chasing resolvers from making unnecessary queries and adding intermediate domains to logs. It can also affect how CNAME-based services and filtering behave, so investigate compatibility issues if a service stops working.
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.png) Enable CNAME Flattening
+![Enabled](/icons/enabled.png) Enable CNAME Flattening
 
 ## Bypass Age Verification
 
@@ -429,13 +429,13 @@ Automatically bypasses age-verification checks used by supported websites. This 
 
 **Note:** Only enable it if you are legally eligible to access the relevant content and understand the legal requirements that apply in your jurisdiction.
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.png) Bypass Age Verification
+![Enabled](/icons/enabled.png) Bypass Age Verification
 
 ## Web3
 
 Allows DNS resolution for decentralized web domains and gateways, such as ENS and IPFS. Enable this if you use these services; otherwise, it may not be necessary.
 
-![Enabled](https://raw.githubusercontent.com/yokoffing/NextDNS-Config/main/icons/enabled.png) Enable Web3
+![Enabled](/icons/enabled.png) Enable Web3
 
 # FAQ :question:
 
