@@ -55,7 +55,7 @@ NextDNS Security features block domains associated with malware, phishing, and o
 
 NextDNS combines threat-intelligence sources to block domains associated with malware, phishing, and command-and-control infrastructure. The dashboard describes these feeds as being updated in real time.
 
-<img src="icons/enabled.png" width="18" height="18" alt="Enabled"> Use Threat Intelligence Feeds
+<img src="icons/enabled.png" width="18" height="18" align="top" alt="Enabled"> Use Threat Intelligence Feeds
 
 **Why enabled:** Provides broad protection against known malicious domains using continuously updated threat-intelligence sources.
 
@@ -65,7 +65,7 @@ NextDNS uses a proprietary AI engine to analyze DNS activity and identify suspic
 
 Protections for typosquatting, combosquatting, IDN homographs, and related deceptive-domain techniques are now incorporated into this feature rather than exposed as separate toggles.
 
-<img src="icons/enabled.png" width="18" height="18" alt="Enabled"> Enable AI-Driven Threat Detection
+<img src="icons/enabled.png" width="18" height="18" align="top" alt="Enabled"> Enable AI-Driven Threat Detection
 
 **Why enabled:** Complements threat-intelligence feeds by identifying suspicious domains and emerging threats that may not yet appear in established blocklists.
 
@@ -73,7 +73,7 @@ Protections for typosquatting, combosquatting, IDN homographs, and related decep
 
 NextDNS can use Google Safe Browsing to block malicious and phishing domains. The dashboard describes it as checking URLs against Google's Safe Browsing technology.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Enable Google Safe Browsing
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Enable Google Safe Browsing
 
 **Why disabled:** Google Safe Browsing is primarily designed for URL-level checks in browsers and applications. DNS filtering generally operates at the domain level, limiting access to the full URL. Its protection also overlaps with NextDNS's built-in threat-intelligence feeds and AI-driven detection.
 
@@ -81,7 +81,7 @@ NextDNS can use Google Safe Browsing to block malicious and phishing domains. Th
 
 Blocks domains registered less than 30 days ago. Newly registered domains are sometimes used in malicious campaigns, but legitimate new websites can also be affected.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Block Newly Registered Domains
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Block Newly Registered Domains
 
 **Why disabled:** May block legitimate websites that have only recently been registered.
 
@@ -89,7 +89,7 @@ Blocks domains registered less than 30 days ago. Newly registered domains are so
 
 Blocks domains that have only recently started being accessed or have historically had little activity. This can help catch newly activated malicious infrastructure before it develops an established reputation.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Block Newly Active Domains
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Block Newly Active Domains
 
 **Why disabled:** May affect legitimate domains with little historical activity.
 
@@ -97,7 +97,7 @@ Blocks domains that have only recently started being accessed or have historical
 
 Blocks domains with patterns commonly associated with domain-generation algorithms (DGAs), such as random-looking character strings, word combinations, or numbered sequences. Malware may use these domains to rotate its infrastructure and evade detection.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Block Algorithmically Generated Domains
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Block Algorithmically Generated Domains
 
 **Why disabled:** May occasionally flag legitimate domains with similar patterns.
 
@@ -105,7 +105,7 @@ Blocks domains with patterns commonly associated with domain-generation algorith
 
 Blocks domains hosted on free web-hosting services. These platforms can be abused to distribute phishing pages and malware, although they also host legitimate websites.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Block Free Hosting Domains
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Block Free Hosting Domains
 
 **Why disabled:** May interfere with legitimate websites hosted on free platforms.
 
@@ -113,7 +113,7 @@ Blocks domains hosted on free web-hosting services. These platforms can be abuse
 
 Blocks hostnames provided by dynamic DNS services. These services allow a hostname to follow a changing IP address and can be abused by attackers, but they also have legitimate uses.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Block Dynamic DNS Hostnames
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Block Dynamic DNS Hostnames
 
 **Why disabled:** May disrupt legitimate services that rely on dynamic DNS.
 
@@ -121,7 +121,7 @@ Blocks hostnames provided by dynamic DNS services. These services allow a hostna
 
 Blocks endpoints associated with tunneling services, including tools that can route traffic through infrastructure such as ngrok or Cloudflare Tunnel. These services can be abused to conceal malicious infrastructure, but may also be part of legitimate development, hosting, or remote-access workflows.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Block Tunneling Endpoints
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Block Tunneling Endpoints
 
 **Why disabled:** May interfere with legitimate development, hosting, and remote-access workflows.
 
@@ -129,7 +129,7 @@ Blocks endpoints associated with tunneling services, including tools that can ro
 
 Blocks domains that serve TLS certificates issued by untrusted or unknown certificate authorities, including self-signed certificates. This can help disrupt malware command-and-control infrastructure, but some legitimate private services use certificates that are not publicly trusted.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Block Untrusted Certificates
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Block Untrusted Certificates
 
 **Why disabled:** May affect private services using self-signed or privately issued certificates.
 
@@ -137,7 +137,7 @@ Blocks domains that serve TLS certificates issued by untrusted or unknown certif
 
 Blocks domains hosted on residential IP addresses rather than commercial data centers. Legitimate services can use residential hosting, while attackers may abuse compromised home devices and residential proxies.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Block Residential Hosting
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Block Residential Hosting
 
 **Why disabled:** May block legitimate services hosted on residential connections.
 
@@ -147,7 +147,7 @@ Limits DNS response payloads to help disrupt attempts to deliver hidden commands
 
 **Compatibility note:** NextDNS has confirmed that enabling this protection can strip the `ech` parameter from HTTPS records. This can prevent browsers from using Encrypted Client Hello (ECH). Consider this trade-off before enabling it, especially if ECH is important to your setup. See the [NextDNS discussion](https://help.nextdns.io/t/y4yjcxg/beta-feature-dns-payload-delivery-breaks-encrypted-client-hello-ech-by-strippingtruncating-https-records).
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Disrupt DNS Payload Delivery
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Disrupt DNS Payload Delivery
 
 **Why disabled:** Can interfere with Encrypted Client Hello (ECH), reducing browser privacy by preventing its use.
 
@@ -155,7 +155,7 @@ Limits DNS response payloads to help disrupt attempts to deliver hidden commands
 
 Blocks access to services commonly used to share text, files, or JSON/configuration data, as well as to collect incoming data. These services have legitimate uses, so enabling this setting may interfere with ordinary websites and applications.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Block Data Drop Services
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Block Data Drop Services
 
 **Why disabled:** May interfere with legitimate file-sharing and data-submission services.
 
@@ -163,7 +163,7 @@ Blocks access to services commonly used to share text, files, or JSON/configurat
 
 Blocks DNS responses that point to local network addresses. This helps protect against DNS rebinding attacks, in which a domain is made to resolve to an address on a user's private network.
 
-<img src="icons/enabled.png" width="18" height="18" alt="Enabled"> Block Local Network Addresses
+<img src="icons/enabled.png" width="18" height="18" align="top" alt="Enabled"> Block Local Network Addresses
 
 **Why enabled:** Helps prevent DNS rebinding attacks that could expose services and devices on your local network.
 
@@ -171,7 +171,7 @@ Blocks DNS responses that point to local network addresses. This helps protect a
 
 Blocks domains associated with cryptocurrency-mining activity, helping prevent websites or scripts from using a device's resources to mine cryptocurrency without the user's consent.
 
-<img src="icons/enabled.png" width="18" height="18" alt="Enabled"> Block Cryptocurrency Mining
+<img src="icons/enabled.png" width="18" height="18" align="top" alt="Enabled"> Block Cryptocurrency Mining
 
 **Why enabled:** Prevents known cryptocurrency-mining domains from being accessed, reducing unwanted use of device resources.
 
@@ -179,7 +179,7 @@ Blocks domains associated with cryptocurrency-mining activity, helping prevent w
 
 Blocks public gateways that provide access to decentralized web networks, such as IPFS. These gateways can be abused to host phishing pages and malware that are difficult to remove, but they also provide legitimate access to decentralized content.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Block Decentralized Web Gateways
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Block Decentralized Web Gateways
 
 **Why disabled:** May prevent access to legitimate decentralized content.
 
@@ -187,7 +187,7 @@ Blocks public gateways that provide access to decentralized web networks, such a
 
 Automatically blocks domains under top-level domains that NextDNS identifies as having an unusually high proportion of phishing or other abusive activity. NextDNS reviews the list periodically and may make exceptions for legitimate sites.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Block High-Risk TLDs
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Block High-Risk TLDs
 
 **Why disabled:** May occasionally block legitimate domains under affected top-level domains.
 
@@ -195,7 +195,7 @@ Automatically blocks domains under top-level domains that NextDNS identifies as 
 
 Blocks parked domains: domains registered but not actively used for a website, often displaying advertising or placeholder pages. Parked domains can also be used for redirects and malicious activity.
 
-<img src="icons/enabled.png" width="18" height="18" alt="Enabled"> Block Parked Domains
+<img src="icons/enabled.png" width="18" height="18" align="top" alt="Enabled"> Block Parked Domains
 
 **Why enabled:** Helps prevent access to unused domains commonly associated with advertising, unwanted redirects, and potentially malicious activity.
 
@@ -235,23 +235,23 @@ For alternatives and current list variants, consult [HaGeZi's documentation](htt
 
 NextDNS provides native tracking lists for blocking telemetry and tracking domains associated with operating systems, devices, and connected services.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> **Apple** — iOS, macOS, tvOS
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> **Apple** — iOS, macOS, tvOS
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> **Windows** — All versions
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> **Windows** — All versions
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> **Samsung** — Phones, tablets, and smart TVs
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> **Samsung** — Phones, tablets, and smart TVs
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> **Xiaomi** — Phones, tablets, smart TVs, and routers
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> **Xiaomi** — Phones, tablets, smart TVs, and routers
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> **Alexa** — Alexa-enabled devices
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> **Alexa** — Alexa-enabled devices
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> **Huawei** — Phones and tablets
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> **Huawei** — Phones and tablets
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> **Roku** — All Roku devices
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> **Roku** — All Roku devices
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> **LG** — Smart TVs
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> **LG** — Smart TVs
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> **Sonos** — Speakers
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> **Sonos** — Speakers
 
 **Note:** Much of this traffic may already be covered by the recommended blocklists. Enabling these lists may therefore result in overlapping protection.
 
@@ -261,7 +261,7 @@ Detects advertising domains that frequently change to evade conventional blockli
 
 **Note:** This feature may produce false positives and inadvertently block legitimate services.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Block Rotating Ad Domains
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Block Rotating Ad Domains
 
 ## Block Disguised Third-Party Trackers
 
@@ -269,7 +269,7 @@ Detects third-party tracking services that disguise their domains as first-party
 
 **Note:** This feature may overlap with protections provided by recommended blocklists. Consider enabling it if you use something other than the recommended blocklists.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Block Disguised Third-Party Trackers
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Block Disguised Third-Party Trackers
 
 ## Allow Tracking Links
 
@@ -277,7 +277,7 @@ Allows tracking links found in emails, search results and shopping websites to w
 
 Disabling this option offers stricter link-tracking protection, but some email or website links may not work as expected.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Allow Tracking Links
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Allow Tracking Links
 
 # Parental Control :family_man_woman_boy:
 
@@ -361,13 +361,13 @@ Allows selected websites, applications, games, or categories to be accessed duri
 
 Forces supported search engines to filter explicit results. It may also prevent access to search engines that do not support this feature.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Enforce SafeSearch
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Enforce SafeSearch
 
 ## YouTube Restricted Mode
 
 Filters potentially mature YouTube videos and can hide comments. This is an optional content restriction.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Enforce YouTube Restricted Mode
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Enforce YouTube Restricted Mode
 
 ## Block Bypass Methods
 
@@ -375,7 +375,7 @@ Attempts to prevent devices on the network from bypassing NextDNS filtering thro
 
 This can interfere with legitimate VPN, privacy and networking tools. Leave it disabled unless enforcing network-wide filtering is an explicit requirement.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Block Bypass Methods
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Block Bypass Methods
 
 ---
 
@@ -399,7 +399,7 @@ See the [NextDNS Privacy Policy](https://nextdns.io/privacy) for details about l
 
 Displays a block page when NextDNS blocks a domain. This can make it clearer why a page did not load, but may introduce compatibility issues and can require the NextDNS Root CA for some HTTPS block-page behavior.
 
-<img src="icons/disabled.png" width="18" height="18" alt="Disabled"> Enable Block Page
+<img src="icons/disabled.png" width="18" height="18" align="top" alt="Disabled"> Enable Block Page
 
 ## Anonymized EDNS Client Subnet
 
@@ -407,7 +407,7 @@ NextDNS's implementation of EDNS Client Subnet is designed to provide location i
 
 Disabling this setting disables ECS information rather than sending an un-anonymized client subnet.
 
-<img src="icons/enabled.png" width="18" height="18" alt="Enabled"> Enable Anonymized EDNS Client Subnet
+<img src="icons/enabled.png" width="18" height="18" align="top" alt="Enabled"> Enable Anonymized EDNS Client Subnet
 
 See the [NextDNS explanation of Anonymized ECS](https://help.nextdns.io/t/m1hmv04/what-is-edns-client-subnet-ecs).
 
@@ -415,13 +415,13 @@ See the [NextDNS explanation of Anonymized ECS](https://help.nextdns.io/t/m1hmv0
 
 Enforces a minimum DNS cache time-to-live (TTL) to reduce repeated DNS queries. This may improve performance, although changes to DNS records can take longer to be reflected while cached.
 
-<img src="icons/enabled.png" width="18" height="18" alt="Enabled"> Enable Cache Boost
+<img src="icons/enabled.png" width="18" height="18" align="top" alt="Enabled"> Enable Cache Boost
 
 ## CNAME Flattening
 
 Prevents CNAME-chasing resolvers from making unnecessary queries and adding intermediate domains to logs. It can also affect how CNAME-based services and filtering behave, so investigate compatibility issues if a service stops working.
 
-<img src="icons/enabled.png" width="18" height="18" alt="Enabled"> Enable CNAME Flattening
+<img src="icons/enabled.png" width="18" height="18" align="top" alt="Enabled"> Enable CNAME Flattening
 
 ## Bypass Age Verification
 
@@ -429,13 +429,13 @@ Automatically bypasses age-verification checks used by supported websites. This 
 
 **Note:** Only enable it if you are legally eligible to access the relevant content and understand the legal requirements that apply in your jurisdiction.
 
-<img src="icons/enabled.png" width="18" height="18" alt="Enabled"> Bypass Age Verification
+<img src="icons/enabled.png" width="18" height="18" align="top" alt="Enabled"> Bypass Age Verification
 
 ## Web3
 
 Allows DNS resolution for decentralized web domains and gateways, such as ENS and IPFS. Enable this if you use these services; otherwise, it may not be necessary.
 
-<img src="icons/enabled.png" width="18" height="18" alt="Enabled"> Enable Web3
+<img src="icons/enabled.png" width="18" height="18" align="top" alt="Enabled"> Enable Web3
 
 # FAQ :question:
 
