@@ -1,3 +1,30 @@
+# Introduction
+
+## 🌱 What is NextDNS Config Reborn?
+
+NextDNS Config Reborn is an actively maintained, curated continuation of [Yokoffing's original NextDNS configuration guide](https://github.com/yokoffing/NextDNS-Config).
+
+It builds upon the original guide while updating its recommendations and removing outdated, redundant, and unnecessary content.
+
+## ✨ What makes it different?
+
+- Removes deprecated and discontinued NextDNS options.
+- Incorporates newly available features and configuration options.
+- Updates recommendations to reflect the current NextDNS dashboard.
+- Removes unnecessary mentions, promotional content, and referral links.
+- Keeps the guide focused on practical configuration advice rather than promotion.
+- Remains actively maintained and open to improvements based on useful community feedback.
+
+In short, it's a streamlined and updated version of Yokoffing's guide, retaining its useful recommendations while making the configuration process clearer.
+
+## 🎯 Who is it for?
+
+The original Yokoffing guide remains a valuable resource, but some outdated options and unnecessary content can make it confusing for beginners configuring NextDNS from scratch.
+
+NextDNS Config Reborn aims to make that process easier by providing an updated, more focused reference for newcomers. Existing NextDNS users can also use it to review their configurations and explore available options.
+
+The guide is open for everyone to use, adapt, and provide feedback on.
+
 1. **Avoid overblocking.** Favor the [law of diminishing returns](https://en.wikipedia.org/wiki/Diminishing_returns): use reputable, well-maintained [blocklists](https://github.com/yokoffing/NextDNS-Config#blocklists-1), avoid stacking overlapping filters, and allow most [top-level domains (TLDs)](https://github.com/yokoffing/NextDNS-Config#block-top-level-domains-tlds-1-2-3-4-5-) unless you have a specific reason to block them.
 
 2. **Prioritize everyday usability.** Keep the configuration practical for non-technical users, with as few exceptions or manual interventions as possible. Any necessary trade-offs are explained throughout this guide.
