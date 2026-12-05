@@ -494,9 +494,8 @@ The following browsers are selected for their privacy features, content-blocking
 - Mullvad Browser focuses on anti-fingerprinting and standardized browser configurations. It is particularly useful when fingerprinting resistance is a priority.
 - IronFox is a hardened Firefox-based Android browser with privacy and security modifications, including uBlock Origin.
 - Cromite is a Chromium fork with built-in content blocking and privacy enhancements. Its anti-fingerprinting protections are not comprehensive.
-- Vanadium is designed specifically for GrapheneOS and is not a general-purpose Android browser.
 
-At the end of the day, combining [NextDNS](https://nextdns.io/) with a browser-level content blocker provides complementary protection. DNS filtering blocks requests to unwanted domains, while browser content blockers can also filter elements and resources within webpages.
+Combining [NextDNS](https://nextdns.io/) with a browser-level content blocker provides complementary protection. DNS filtering blocks requests to unwanted domains, while browser content blockers can additionally filter individual page elements and resources.
 
 ## Should I pay for NextDNS?
 
