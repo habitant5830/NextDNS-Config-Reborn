@@ -25,6 +25,14 @@ NextDNS Config Reborn aims to make that process easier by providing an updated, 
 
 The guide is open for everyone to use, adapt, and provide feedback on.
 
+## ⚖️ License
+
+NextDNS Config Reborn is distributed under the **GNU General Public License v3.0 (GPL-3.0)**.
+
+This project is a modified continuation of [Yokoffing's original NextDNS configuration guide](https://github.com/yokoffing/NextDNS-Config). Original attribution is retained, and modifications are made to update and improve the guide.
+
+See the [LICENSE](LICENSE) file for the complete license terms.
+
 ---
 
 1. **Avoid overblocking.** Favor the [law of diminishing returns](https://en.wikipedia.org/wiki/Diminishing_returns): use reputable, well-maintained [blocklists](https://github.com/yokoffing/NextDNS-Config#blocklists-1), avoid stacking overlapping filters, and allow most [top-level domains (TLDs)](https://github.com/yokoffing/NextDNS-Config#block-top-level-domains-tlds-1-2-3-4-5-) unless you have a specific reason to block them.
