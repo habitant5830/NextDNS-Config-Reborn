@@ -69,12 +69,6 @@ Protections for typosquatting, combosquatting, IDN homographs, and related decep
 
 **Why enabled:** Complements threat-intelligence feeds by identifying suspicious domains and emerging threats that may not yet appear in established blocklists.
 
-## Google Safe Browsing
-
-NextDNS can use Google Safe Browsing to block malicious and phishing domains. The dashboard describes it as checking URLs against Google's Safe Browsing technology.
-
-❌ Enable Google Safe Browsing
-
 **Why disabled:** Google Safe Browsing is primarily designed for URL-level checks in browsers and applications. DNS filtering generally operates at the domain level, limiting access to the full URL. Its protection also overlaps with NextDNS's built-in threat-intelligence feeds and AI-driven detection.
 
 ## Newly Registered Domains
